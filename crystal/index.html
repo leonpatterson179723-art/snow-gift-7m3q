@@ -37,7 +37,7 @@ main{width:min(88%,450px)}h1{font-size:26px}p{line-height:1.75}svg{width:120px;f
  function download(name){
    return new Promise((resolve,reject)=>{
      const req=new XMLHttpRequest();
-     req.open('GET','./'+name+'.bin');
+     req.open('GET','./'+name+'.bin'+(name==='voice'?'?v=3316d3e79d':''));
      req.responseType='arraybuffer';
      req.timeout=90000;
      req.onprogress=e=>{if(e.lengthComputable)update(name,e.loaded/e.total*.95)};
