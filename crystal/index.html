@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><title>圣诞礼物小屋</title>
+<style>
+body{background:radial-gradient(ellipse at 50% 100%,#3c5bba,#080e4b 68%,#040629);color:#fff1cb;font-family:system-ui,sans-serif;display:grid;place-items:center;margin:0;min-height:100vh;min-height:100dvh;text-align:center}
+main{width:min(88%,450px)}h1{font-size:26px}p{line-height:1.75}svg{width:120px;filter:drop-shadow(0 4px 20px #ffe58f40)}button{background:#ffdb72;border:0;border-radius:24px;color:#932d10;padding:12px 22px;font:inherit;font-weight:bold}
+</style></head>
+<body><main>
+<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#ffcf4a" stroke-width="9"><path d="M60 40C-15 38 46 -18 60 40C74 -18 135 38 60 40Z"/></g><rect x="15" y="44" width="90" height="66" rx="6" fill="#d53128"/><rect x="9" y="36" width="102" height="22" rx="5" fill="#ff5844"/><path d="M60 36V110" stroke="#ffdb57" stroke-width="18"/></svg>
+<h1>圣诞礼物小屋</h1>
+<p role="status" id="msg">正在准备礼物…</p>
+<button hidden id="retry" onclick="location.reload()">重新打开</button>
+</main>
+<script>
+(async function(){
+ const msg=document.getElementById('msg');
+ const code=location.hash.slice(1).split(/[?&]/,1)[0];
+ window.addEventListener('hashchange',()=>location.reload());
+ const help='请用家人发来的完整链接打开，或重新扫描礼物二维码。';
+ if(!/^[a-zA-Z0-9_-]{43}$/.test(code)){msg.textContent=help;return}
+ if(!window.crypto?.subtle){msg.textContent='请点右上角菜单，选择在手机浏览器打开完整链接。';return}
+ const files=['bells','village','friends','lego','voice'];
+ const progress=new Map(files.map(f=>[f,0]));
+ const meter=document.createElement('progress');
+ meter.max=1;meter.value=0;
+ meter.style.cssText='accent-color:#ffc954;width:200px;height:10px';
+ msg.after(meter);
+ function update(name,value){
+   progress.set(name,value);
+   meter.value=Array.from(progress.values()).reduce((a,b)=>a+b,0)/files.length;
+   msg.textContent='正在准备礼物… '+Math.floor(meter.value*100)+'%';
+ }
+ function download(name){
+   return new Promise((resolve,reject)=>{
+     const req=new XMLHttpRequest();
+     req.open('GET','./'+name+'.bin');
+     req.responseType='arraybuffer';
+     req.timeout=90000;
+     req.onprogress=e=>{if(e.lengthComputable)update(name,e.loaded/e.total*.95)};
+     req.onerror=req.ontimeout=()=>reject(Error('load'));
+     req.onload=()=>req.status===200?resolve(new Uint8Array(req.response)):reject(Error('load'));
+     req.send();
+   });
+ }
+ const bytes=Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+ const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+ let html;
+ try{
+   const results=await Promise.all(files.map(async name=>{
+     const payload=await download(name);
+     const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:payload.slice(0,12),additionalData:new TextEncoder().encode(name)},key,payload.subarray(12));
+     update(name,1);
+     return name==='bells'?new TextDecoder().decode(data):URL.createObjectURL(new Blob([data],{type:name==='voice'?'audio/mpeg':'image/webp'}));
+   }));
+   html=results[0];
+   for(let i=1;i<files.length;i++)html=html.replace('__FILE_'+files[i]+'__',results[i]);
+ }catch(error){
+   meter.hidden=true;
+   const status=document.createElement('p');
+   msg.replaceWith(status);
+   status.textContent=error.message==='load'?'礼物还没送到，请检查网络后重试。':help;
+   document.getElementById('retry').hidden=false;
+   return;
+ }
+ document.open();
+ document.write(html);
+ document.close();
+})();
+</script></body></html>
