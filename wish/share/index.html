@@ -32,12 +32,12 @@ function show(){
  const yy=tab==='youyou',thumb=yy?'youyou.jpg':'cover.jpg',film=yy?'youyou.mp4':'game.mp4';
  let content='';
  if(tab==='wechat'){
- content='<h2>把邮局发给微信好友</h2><p>复制链接发到聊天框，好友点开就能拆礼物或写信。</p>'+row(button('复制游戏链接','game',true),href('先试玩',game))+'<p class="big">也可以长按保存海报，发给好友或朋友圈。</p><a href="wechat.jpg"><img class="wx" alt="长按识别北极圣诞邮局二维码" src="wechat.jpg"></a>'+row(href('保存海报','wechat.jpg',false,true));
+ content='<h2>把邮局发给微信好友</h2><p>复制链接发到聊天框，好友点开就能拆礼物或写信。</p>'+row(button('复制游戏链接','game',true),href('先试玩',game))+'<p class="big">也可以长按保存海报，发给好友或朋友圈。</p><a href="wechat.jpg"><img class="wx" alt="长按识别北极圣诞邮局二维码" src="wechat-s.jpg"></a>'+row(href('保存海报','wechat.jpg',false,true));
  }else if(tab==='red'){
- content='<h2>小红书 · 五张图文</h2><p>按顺序保存图片，发布时选择图文。点图片可以看原图。</p>'+button('分享五张图片','pics',true)+'<div class="pics">'+[1,2,3,4,5].map(i=>'<a href="red'+i+'.jpg"><span>0'+i+'</span><img src="red'+i+'.jpg" alt="图文第'+i+'张"></a>').join('')+'</div>'+row(href('也可以用竖屏视频','game.mp4',false,true));
+ content='<h2>小红书 · 五张图文</h2><p>点开图片长按保存原图，按顺序发布图文。</p>'+button('分享五张图片','pics',true)+'<div class="pics">'+[1,2,3,4,5].map(i=>'<a href="red'+i+'.jpg"><span>0'+i+'</span><img src="red'+i+'-s.jpg" alt="图文第'+i+'张"></a>').join('')+'</div>'+row(href('也可以用竖屏视频','game.mp4',false,true));
  }else{
  content=(yy?'<h2>佑佑的圣诞礼物</h2><p>这张网页卡可以亲手拆礼盒，首页和结尾都能进入北极圣诞邮局。</p>'+row(href('打开互动卡',card,true),button('复制卡片链接','card'))+'<p class="big">下面是玩法实录，视频里不能点击。</p>':'<h2>抖音 · 圣诞邮局玩法</h2><p>竖屏实录，约 39 秒。保存视频和封面后，从抖音相册选择发布。</p>')+
- '<video controls playsinline preload="none" poster="'+thumb+'" src="'+film+'"></video>'+row(href('保存视频',film,true,true),href('打开封面',thumb),button('分享视频','film'))+'<p class="mini">如果无法直接保存，可用手机浏览器打开。</p>';
+ '<video controls playsinline preload="none" poster="'+thumb.replace(".jpg","-s.jpg")+'" src="'+film+'"></video>'+row(href('保存视频',film,true,true),href('打开封面',thumb),button('分享视频','film'))+'<p class="mini">如果无法直接保存，可用手机浏览器打开。</p>';
  }
  $('#view').innerHTML='<section>'+content+'</section><section><h2>'+(tab==='wechat'?'微信配文':'发布配文')+'</h2><article id="caption"></article>'+row(button('复制配文','text',true),tab==='wechat'?'':button('复制邮局链接','game'))+'<div id="fallback"></div></section>';
  $('#caption').textContent=texts[tab];window.scrollTo(0,0)
@@ -52,13 +52,17 @@ $('#view').onclick=async e=>{
  const pics=action==='pics';
  if(!navigator.canShare||!navigator.share)return toast(pics?'请依次打开图片，长按保存':'请先保存视频，再从相册发布');
  const list=pics?[1,2,3,4,5].map(n=>'red'+n+'.jpg'):[tab==='youyou'?'youyou.mp4':'game.mp4'];
- const btn=e.target,original=btn.textContent;btn.disabled=true;btn.textContent='准备中…';
+ const btn=e.target;btn.disabled=true;btn.textContent='准备中…';
  try{
- const files=await Promise.all(list.map(async file=>{const res=await fetch(file);if(!res.ok)throw Error();const blob=await res.blob();return new File([blob],file,{type:blob.type})}));
+ const files=btn.files||await Promise.all(list.map(async file=>{const res=await fetch(file);if(!res.ok)throw Error();const blob=await res.blob();return new File([blob],file,{type:blob.type})}));
  if(!navigator.canShare({files}))throw Error();
+ if(navigator.userActivation&&!navigator.userActivation.isActive){
+   btn.files=files;btn.dataset.ready='true';toast('已准备好，再点一下即可分享');return
+ }
+ delete btn.dataset.ready;delete btn.files;
  await navigator.share({files});
  }catch(e){if(e.name!=='AbortError')toast(pics?'请依次长按图片保存':'可先保存视频，再从相册发布')}
- finally{btn.disabled=false;btn.textContent=original}
+ finally{btn.disabled=false;btn.textContent=btn.dataset.ready?"点此分享":(pics?"分享五张图片":"分享视频")}
 };
 window.addEventListener('hashchange',show);show();
 </script></body></html>
