@@ -13,7 +13,7 @@
 <footer><a id="play" href="../?v=arc54">制作同款 送祝福 ›</a></footer>
 </main><aside role="status"></aside>
 <script>
-const $=s=>document.querySelector(s),game=$('#play').href,card=new URL('../youyou.html',location.href).href;
+const $=s=>document.querySelector(s),game=$('#play').href,card=new URL('../youyou.html',location.href).href,watch=new URL('../youyou-video.html',location.href).href,make=new URL('../?make=1',location.href).href;
 const texts={
  wechat:'圣诞老人把四个拥抱藏在了星星里 🎄\n拆一份礼物，也可以给你惦记的人写一封信。\n'+game,
  douyin:'如果今年的圣诞礼物里，藏着你最想听的一句话呢？🎁\n我把祝福做成了一个可以亲手拆开的小游戏。点亮四颗星，还有一张永远不会过期的抱抱券。\n结尾红包是游戏彩蛋，金额仅供模拟，不可提现。\n#圣诞礼物 #北极圣诞邮局 #互动小游戏',
@@ -30,6 +30,7 @@ function show(){
  for(const link of document.querySelectorAll('nav a')){if(link.hash==='#'+tab)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
  document.title='北极圣诞邮局 · '+$('nav [aria-current]').textContent;
  const yy=tab==='youyou',thumb=yy?'youyou.jpg':'cover.jpg',film=yy?'youyou.mp4':'game.mp4';
+ $('#play').href=yy?make:game;
  $('#play').textContent=yy?'制作同款送祝福 ›':'制作同款 送祝福 ›';
  let content='';
  if(tab==='wechat'){
@@ -37,16 +38,21 @@ function show(){
  }else if(tab==='red'){
  content='<h2>小红书 · 五张图文</h2><p>点开图片长按保存原图，按顺序发布图文。</p>'+button('分享五张图片','pics',true)+'<div class="pics">'+[1,2,3,4,5].map(i=>'<a href="red'+i+'.jpg"><span>0'+i+'</span><img src="red'+i+'-s.jpg" alt="图文第'+i+'张"></a>').join('')+'</div>'+row(href('也可以用竖屏视频','game.mp4',false,true));
  }else{
- content=(yy?'<h2>佑佑的圣诞礼物</h2><p>这张网页卡可以亲手拆礼盒，首页和结尾都能进入北极圣诞邮局。</p>'+row(href('打开互动卡',card,true),button('复制卡片链接','card'))+'<p class="big">下面是玩法实录，视频里不能点击。</p>':'<h2>抖音 · 圣诞邮局玩法</h2><p>竖屏实录，约 39 秒。保存视频和封面后，从抖音相册选择发布。</p>')+
- '<video controls playsinline preload="none" poster="'+thumb.replace(".jpg","-s.jpg")+'" src="'+film+'"></video>'+row(href('保存视频',film,true,true),href('打开封面',thumb),button('分享视频','film'))+'<p class="mini">如果无法直接保存，可用手机浏览器打开。</p>';
+ content=(yy?'<h2>佑佑的圣诞礼物</h2><p>把视频页发给朋友，看完就能制作自己的祝福。</p>'+row(href('看视频页',watch,true),button('复制视频页链接','watch'))+row(href('打开互动卡',card),button('复制卡片链接','card'))+'<p class="mini">单独下载的 MP4 不含网页按钮。</p>':'<h2>抖音 · 圣诞邮局玩法</h2><p>竖屏实录，约 39 秒。保存视频和封面后，从抖音相册选择发布。</p>')+
+ '<video controls playsinline preload="none" poster="'+thumb.replace(".jpg","-s.jpg")+'" src="'+film+'"></video>'+(yy?row(href('制作同款 送祝福',make,true),button('复制制作链接','make')):'')+row(href('保存视频',film,!yy,true),href('打开封面',thumb),button('分享视频','film'))+'<p class="mini">如果无法直接保存，可用手机浏览器打开。</p>';
  }
  $('#view').innerHTML='<section>'+content+'</section><section><h2>'+(tab==='wechat'?'微信配文':'发布配文')+'</h2><article id="caption"></article>'+row(button('复制配文','text',true),tab==='wechat'?'':button('复制邮局链接','game'))+'<div id="fallback"></div></section>';
+ if(yy){
+  const video=$('video'),link=$('#view a[href="'+make+'"]');
+  video.onended=()=>{link.textContent='制作同款 送祝福 ›';link.scrollIntoView({block:'nearest'})};
+  video.onplay=()=>{link.textContent='制作同款 送祝福'};
+ }
  $('#caption').textContent=texts[tab];window.scrollTo(0,0)
 }
 function manual(t){const el=document.createElement('article');el.className='hint';el.textContent=t;$('#fallback').replaceChildren(el);el.scrollIntoView({block:'center'});const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast('长按选中的内容复制')}
 $('#view').onclick=async e=>{
  const action=e.target.dataset.do;if(!action)return;
- const copy={game,card,text:texts[tab]}[action];
+ const copy={game,card,watch,make,text:texts[tab]}[action];
  if(copy){
  try{await navigator.clipboard.writeText(copy);toast(action==='text'?'配文已复制':'链接已复制')}catch{manual(copy)}return
  }

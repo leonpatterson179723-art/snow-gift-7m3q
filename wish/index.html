@@ -1237,6 +1237,7 @@ $('save').onclick=()=>{const a=document.createElement('a');a.href=$('posterImage
 $('native').onclick=async()=>{try{await navigator.share({title:'你收到一份圣诞礼物',url})}catch(e){if(e.name!=='AbortError')notice('可复制链接后分享')}};
 function boot(){const v=decode(location.hash);start(v,v?'link':'start');if(location.hash&&!v)notice('礼物链接不完整，请重新打开完整链接')}
 window.addEventListener('hashchange',boot);boot();
+if(source==='start'&&!location.hash&&new URLSearchParams(location.search).get('make')==='1')editor();
 
 image(asset('velvet.webp')).then(()=>document.documentElement.style.setProperty('--hero','url('+asset('velvet.webp')+')')).catch(()=>{});
 $('shareHome').onclick=async()=>{

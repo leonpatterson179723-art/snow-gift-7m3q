@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fffaf3">
+<meta name="description" content="佑佑的圣诞礼物里藏着四个拥抱。看完视频，也给你惦记的人做一份吧。">
+<meta property="og:image" content="https://leonpatterson179723-art.github.io/snow-gift-7m3q/wish/share/youyou.jpg">
+<title>佑佑的圣诞礼物 · 看视频，制作同款</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:#77512d;font:16px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;background:radial-gradient(ellipse at 50% 36%,#fff 20%,#fffaf3 70%,#f8eddd)}
+main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:max(16px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+button,a{font:inherit;cursor:pointer;text-decoration:none;color:inherit;border:0;background:none;padding:0;touch-action:manipulation}
+.frame{border-radius:24px;overflow:hidden;position:relative;width:min(92vw,39vh,390px);width:min(92vw,39svh,390px);aspect-ratio:9/16;background:white;box-shadow:0 12px 42px #78420014,0 0 0 1px #eedfcc}
+video{display:block;width:100%;height:100%;object-fit:contain;background:white}
+#play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:transparent}
+#play span{display:flex;gap:9px;align-items:center;font-size:clamp(13px,4vw,16px);border-radius:50px;padding:11px 20px 11px 16px;background:#ffffffed;box-shadow:0 6px 20px #61210440;color:#a20c1f;font-weight:650}
+#play svg{width:22px;height:22px}
+#ending{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.3vh;background:linear-gradient(#fff,#fffcf7)}
+#ending img{width:91%;mix-blend-mode:multiply}
+#ending h2{font-size:clamp(18px,2.8vh,29px);line-height:1.5;margin:0}
+#ending button{padding:8px 20px;font-weight:600;color:#714223;background:#f6ecdd;border-radius:30px}
+nav{width:min(88vw,350px);display:grid;gap:5px;place-items:center}
+#make{border-radius:40px;width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(120deg,#cf2034,#a20821);font-size:19px;font-weight:650;color:white;box-shadow:0 8px 20px #b8122726;letter-spacing:.035em}
+#make svg{width:23px;height:23px}
+#open{font-size:15px;font-weight:600;display:flex;align-items:center;min-height:44px;gap:8px}
+#open:after{content:'›';font-size:21px}
+@media(max-height:620px) and (orientation:portrait){main{gap:10px}.frame{width:36vh}}
+@media(orientation:landscape) and (max-height:720px){main{flex-direction:row;gap:5vw}.frame{width:48vh}nav{width:min(48vw,330px)}#ending h2{font-size:4.5vh}#play span{font-size:13px;padding:7px 9px}}
+</style></head>
+<body>
+<main>
+<div class="frame">
+<video aria-label="佑佑的圣诞祝福视频" playsinline webkit-playsinline muted preload="none" controls poster="share/youyou-s.jpg" src="share/youyou.mp4"></video>
+<button id="play" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#b60e25"/><path fill="white" d="M10 6.5L18 12l-8 5.5Z"/></svg>播放祝福 · 29 秒</span></button>
+<div id="ending" hidden aria-live="polite">
+<h2>你的四颗星，<br>想写上谁的名字？</h2>
+<img src="velvet.webp" alt="圣诞老人和小鹿送来一份礼物">
+<button id="replay">再看一遍</button>
+</div>
+</div>
+<nav aria-label="圣诞邮局">
+<a id="make" href="./?make=1"><svg viewBox="0 0 24 24" fill="none" stroke="#ffedbf" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C4 8 4 2 7 2c3 0 5 6 5 6s2-6 5-6c3 0 3 6-5 6Z"/></svg>制作同款 送祝福</a>
+<a id="open" href="youyou.html?v=make">帮佑佑拆礼物</a>
+</nav>
+</main>
+<script>
+const v=document.querySelector('video'),play=document.querySelector('#play'),end=document.querySelector('#ending');
+v.controls=false;play.hidden=false;
+function start(){
+ end.hidden=true;play.hidden=true;v.controls=true;
+ if(v.ended||v.error){v.load()}
+ v.play().catch(()=>{if(!v.error){play.hidden=false;v.controls=false}})
+}
+v.onended=()=>{v.controls=false;end.hidden=false};
+v.onerror=()=>{play.hidden=false;v.controls=false;play.querySelector('span').textContent='重新加载视频'};
+play.onclick=start;document.querySelector('#replay').onclick=start;
+</script>
+</body></html>
