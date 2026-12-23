@@ -349,6 +349,24 @@ details input{padding:.6em .25em;text-align:center}
 #present h2{max-width:91vw;overflow-wrap:anywhere}
 @media(max-width:355px){#editor .sheet{padding:13px}#templates button{font-size:13px}#categories button{font-size:14px}.chosenLabel{gap:5px}}
 @media(max-height:480px){#present .prize.square,#present .prize.photo{width:min(60vw,41vh)}}
+#count{margin-left:auto;font-size:13px}
+#record{min-height:36px;font-size:14px;position:relative;color:white;background:#a22b29;padding:0 13px 0 30px;font-weight:650;border-radius:24px}
+#record:before{content:"";position:absolute;width:6px;height:10px;border-radius:6px;left:14px;top:10px;background:currentColor}
+#record:after{content:"";position:absolute;left:11px;top:16px;border:1.5px solid;border-top:0;border-radius:0 0 10px 10px;width:9px;height:6px}
+#record.live:before{width:11px;height:11px;border-radius:2px;left:12px;top:12px}
+#record.live:after{display:none}
+#editor button:disabled{opacity:.6}
+.voiceTools,#recordInfo{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.voiceTools button,#removeNote{font-weight:650;color:#176152;min-height:36px}
+#recordInfo{background:#f7ead8;padding:4px 10px;border-radius:10px;min-height:44px}
+#removeNote{color:#a22b29;flex-shrink:0}
+#voiceHint{font-size:13px;line-height:1.65;color:#806652}
+#letterVoice{font-size:.86em;color:#a22b29;margin-bottom:.8em}
+@media(max-width:355px){#record{padding-right:9px;font-size:13px}#editor .between{gap:4px}}
+
+#voiceHelp,#liveTime{font-size:13px;color:#806652;margin:.15em 0 .42em}
+#liveTime{font-weight:700;color:#a22b29;font-size:16px;margin:.45em 0;font-variant-numeric:tabular-nums}
+#saveNote{order:1}#audition{order:2}
 </style>
 </head>
 <body>
@@ -410,7 +428,7 @@ details input{padding:.6em .25em;text-align:center}
 <section class="scene scroll" id="letter" hidden>
   <article class="paper"><div class="sheet">
     <div class="heading"><h2 tabindex="-1"></h2><button id="speak">听祝福</button></div>
-    <p id="dedication" hidden></p><div id="words"><p></p></div>
+    <p id="letterVoice" hidden></p><p id="dedication" hidden></p><div id="words"><p></p></div>
     <div class="sign"><svg id="postmark" viewBox="0 0 110 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="32" cy="32" r="30" stroke-dasharray="3 2"/><circle cx="32" cy="32" r="26"/><path d="M25 23L32 13L39 23H36L43 33H39L47 43H17L25 33H21L28 23ZM32 44V50M27 50H37M52 24C70 13 87 36 109 23M52 32C70 21 87 44 109 31M52 40C70 29 87 52 109 39"/></g></svg><span id="signature"></span></div>
     <button id="secret"><svg><use href="#star"/></svg>点亮许愿星</button>
   </div></article>
@@ -470,10 +488,12 @@ details input{padding:.6em .25em;text-align:center}
     <div class="chosenLabel"><strong id="picked" aria-live="polite"></strong><button type="button" id="enlarge">看大图</button><span class="arrows"><button type="button" id="prevItems" aria-label="往前翻">‹</button><button type="button" id="nextItems" aria-label="往后翻">›</button></span><button type="button" id="usePhoto" hidden>选回我的照片</button><button id="removeImage" type="button" hidden>移除照片</button></div>
     <dialog id="detail"><img id="detailPic" alt=""><div class="between"><b id="detailName"></b><button type="button" class="quiet">关闭</button></div></dialog>
     <div id="customGift" hidden><img alt="我的礼物" id="myPicture"><label>给礼物起个名字<input id="giftName" maxlength="14" placeholder="神秘礼物"></label></div>
-    <div class="legend between"><label for="msg">想说的话</label><span id="count"></span></div>
-    <div id="templates" class="row"></div>
-    <textarea id="msg" rows="4" maxlength="160" placeholder="写下想送给对方的祝福" required></textarea>
-    <div class="extras"><button type="button" id="audition">试听女声</button></div>
+    <div class="legend between"><label for="msg">想说的话</label><span id="count"></span><button type="button" id="record">录语音</button></div>
+    <p id="liveTime" hidden></p><div id="templates" class="row"></div>
+    <textarea id="msg" rows="4" maxlength="160" placeholder="写下想送给对方的祝福"></textarea>
+    <div id="recordInfo" hidden><span id="recordStatus" role="status"></span><button type="button" id="removeNote">删除录音</button></div>
+    <div class="voiceTools"><button type="button" id="saveNote" hidden>保存录音</button><button type="button" id="importNote">选录音文件</button><input type="file" id="voiceFile" accept="audio/*" hidden><button type="button" id="audition">试听女声</button></div>
+    <p id="voiceHelp">最多录 60 秒，生成前仅保存在本机。</p><p id="voiceHint" hidden>生成时加密上传。拿到链接或贺卡的人可听 30 天。删除草稿录音不会撤回已发出的原声。</p>
     <details><summary>自定义四颗星</summary>
       <div class="legend">四颗星的名字</div><div class="row" id="starFields"></div>
       
@@ -504,7 +524,7 @@ const writings=[
  ['给朋友','谢谢你，连我说到一半就笑场的故事，你都会耐心听完。\n新的一年，继续一起吃好吃的，去看没看过的风景吧！'],
  ['给家人','每次听到你说“回来吃饭”，我就觉得，天再冷也没关系。\n这个圣诞节，换我给你做一顿热腾腾的饭。'],
  ['给恋人','今年最喜欢的时刻，是和你散步回家的那十分钟。\n想把这条路走得再慢一点，也想和你一起过好多好多次圣诞。'],
- ['自定义','这份礼物，只想送给独一无二的你。愿你有勇气去试，也有时间慢慢来。\n新的一年，愿你做喜欢的事，见想见的人。圣诞快乐！']
+ ['自定义','这份礼物，只想送给独一无二的你。愿你有勇气尝试新事物，也有时间慢慢来。\n新的一年，愿你做喜欢的事，见想见的人。圣诞快乐！']
 ];
 const sample=['小星星','圣诞老人','有一颗星星告诉我，你今年做了好多勇敢的事。\n\n我把四颗星和三个小红包装进了礼物。愿你在每个普通的日子里，都能找到一点点惊喜。圣诞快乐！',0,['平安','快乐','勇气','温暖']];
 const categories=[
@@ -642,13 +662,15 @@ function stop(){
   if(coinNode){coinNode.stop();coinNode=null}
   if(readNow){readNow=null;window.speechSynthesis?.cancel()}
   if(!narrator.paused)narrator.pause();
-  speaking=false;update();$('speak').textContent='听祝福';
+  speaking=false;update();voiceLabel();
 }
 function prepareLetter(text=current[2]){
- const idx=texts.indexOf(tidy(text));
+ if(scene!=='editor'&&current.voice){voiceLabel();return}
+ // Earlier links keep their original written message and voice recording.
+ const idx=tidy(text)===texts[5].replace('尝试新事物','去试')?6:texts.indexOf(tidy(text));
  if(idx!==track){
    track=idx;
-   if(track>=0)narrator.src=soundURL('sugar-note'+track+'.mp3');
+   if(track>=0)narrator.src=soundURL(track===6?'sugar-note5.mp3':'warm-note'+track+'.mp3');
    else narrator.removeAttribute('src');
  }
  $('speak').hidden=track<0&&!('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window);
@@ -657,7 +679,7 @@ function prepareCash(){
  if(!ctx)return;
  for(const value of cash){
   if(coinClips.has(value))continue;
-  const promise=fetch(soundURL('sugar-coin'+value+'.mp3')).then(r=>r.arrayBuffer())
+  const promise=fetch(soundURL('warm-coin'+value+'.mp3')).then(r=>r.arrayBuffer())
    .then(bytes=>new Promise((ok,fail)=>ctx.decodeAudioData(bytes,ok,fail)))
    .catch(()=>{coinClips.delete(value);return null});
   coinClips.set(value,promise)
@@ -677,7 +699,7 @@ function deviceReading(){
  const female=v=>/ting.?ting|mei.?jia|li.?mu|xiaoxiao|xiaoyi|xiaohan|yaoyao|huihui|kangkang.*female|siri.*female|女声|晓晓|婷婷|慧慧|瑶瑶|female/i.test(v.name);
  const chosen=voices.find(v=>v.localService&&/xiaoyi|晓伊|晓依/i.test(v.name))||voices.find(v=>v.localService&&female(v))||voices.find(female)||voices.find(v=>v.localService&&!/yunxi|yunjian|kangkang|男声|male/i.test(v.name));
  u.lang='zh-CN';if(chosen)u.voice=chosen;
- u.pitch=chosen&&female(chosen)?1.19:1.24;u.rate=.96;
+ u.pitch=chosen&&female(chosen)?1.03:1;u.rate=.94;
  u.onend=()=>{if(u===readNow){readNow=null;stop()}};
  u.onerror=()=>{if(u===readNow){readNow=null;stop();notice('此设备暂时不能朗读，请直接读信')}};
  speechSynthesis.speak(u)
@@ -685,6 +707,7 @@ function deviceReading(){
 narrator.onended=()=>{stop();$('speak').textContent='再听一遍'};
 $('audition').onclick=$('speak').onclick=()=>{
  if(speaking)return stop();
+ const note=scene==='editor'?myNote:current.voice;if(note)return playOriginal(note);
  if(scene==='editor'){
   if(!$('msg').value.trim())return notice('先写一句祝福吧');
   prepareLetter($('msg').value);$('audition').textContent='停止试听'
@@ -697,8 +720,170 @@ $('audition').onclick=$('speak').onclick=()=>{
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 
+// Voice notes stay on this device until the author chooses to generate a gift.
+const noteAPI='https://north-post-7m3q.vibrantbasket4.chatgpt.site/api/voice';
+let myNote=null,recSession=null,sendingNote=false;
+const closeMic=s=>s?.getTracks().forEach(t=>t.stop());
+const formatTime=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+function recordingUI(msg=''){
+ const c=recSession;
+ $('record').textContent=c?(c.live?'停止录音':c.finishing?'处理中…':'取消等待'):myNote?'重录':'录语音';
+ $('record').disabled=!!c?.finishing||sendingNote;
+ $('record').classList.toggle('live',!!c?.live);
+
+ $('liveTime').hidden=!c; $('liveTime').textContent=msg;
+ $('recordInfo').hidden=!!c||!(myNote||msg);
+ $('recordStatus').textContent=msg||(myNote?'我的原声 · '+formatTime(myNote.duration):'');
+ $('removeNote').hidden=!myNote||!!c;
+ $('voiceHelp').hidden=!!c||!!myNote;
+ $('saveNote').hidden=!myNote||!!c;
+ $('voiceHint').hidden=!c&&!myNote;
+ for(const id of ['create','preview','audition','removeNote','importNote'])$(id).disabled=!!c||sendingNote;
+ $('create').textContent=sendingNote?'加密保存中…':'生成专属礼物';
+ update()
+}
+function clearSession(c){
+ clearInterval(c.timer);closeMic(c.stream);if(c===recSession)recSession=null;
+}
+function cancelRecording(){
+ const c=recSession;if(!c)return;
+ clearSession(c);if(c.recorder?.state==='recording')c.recorder.stop();
+ recordingUI('录音已取消')
+}
+// Convert Safari AAC and Android Opus to the same mono WAV before sharing.
+async function encodeNote(blob){
+ if(blob.size>12000000)throw Error('long');
+ const ctx=new (window.AudioContext||window.webkitAudioContext)();
+ try{
+  const buffer=await ctx.decodeAudioData(await blob.arrayBuffer());
+  if(buffer.duration<.55)throw Error('short');
+  if(buffer.duration>62)throw Error('long');
+  const hz=16000,n=Math.min(60*hz,Math.ceil(buffer.duration*hz));
+  const offline=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,n,hz);
+  const source=offline.createBufferSource();source.buffer=buffer;source.connect(offline.destination);source.start();
+  const samples=(await offline.startRendering()).getChannelData(0);
+  let peak=0;for(const a of samples)peak=Math.max(peak,Math.abs(a));
+  if(peak<.002)throw Error('quiet');
+  const data=new ArrayBuffer(n*2+44),w=new DataView(data);
+  const ascii=(pos,s)=>Array.from(s).forEach((ch,i)=>w.setUint8(pos+i,ch.charCodeAt(0)));
+  ascii(0,'RIFF');w.setUint32(4,36+n*2,true);ascii(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);
+  w.setUint32(24,hz,true);w.setUint32(28,hz*2,true);w.setUint16(32,2,true);w.setUint16(34,16,true);
+  ascii(36,'data');w.setUint32(40,2*n,true);
+  const gain=Math.min(4,.93/peak);
+  for(let i=0;i<n;i++)w.setInt16(44+2*i,Math.round(samples[i]*gain*32767*Math.min(1,i/90,(n-1-i)/120)),true);
+  return {data,duration:Math.ceil(n/hz),src:noteURL(data)};
+ }finally{ctx.close().catch(()=>{})}
+}
+const noteURL=data=>URL.createObjectURL(new Blob([data],{type:'audio/wav'}));
+async function finishNote(c,blob){
+ if(c!==recSession)return;
+ clearInterval(c.timer);closeMic(c.stream);c.finishing=true;c.live=false;recordingUI('正在处理录音…');
+ try{
+  const note=await encodeNote(blob);
+  if(c!==recSession){URL.revokeObjectURL(note.src);return}
+  stop();if(myNote)URL.revokeObjectURL(myNote.src);myNote=note;clearSession(c);recordingUI()
+ }catch(e){
+  if(c!==recSession)return;
+  clearSession(c);recordingUI(({short:'太短啦，请再多说一句',quiet:'没听到声音，请再录一次',long:'请选择 60 秒内的语音'})[e.message]||'无法读取，请重录或选择其他音频')
+ }
+}
+$('record').onclick=async()=>{
+ if(sendingNote)return;
+ if(recSession){
+  const c=recSession;
+  if(!c.live)return cancelRecording();
+  c.live=false;c.finishing=true;clearInterval(c.timer);recordingUI('正在保存…');
+  if(c.recorder.state==='recording')c.recorder.stop();closeMic(c.stream);return
+ }
+ stop();
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+  recordingUI('请用手机浏览器打开并允许麦克风，或选择录音文件');return
+ }
+ const c=recSession={};recordingUI('请允许使用麦克风');
+ try{
+  const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1},video:false});
+  if(recSession!==c){closeMic(s);return}
+  c.stream=s;const recorder=c.recorder=new MediaRecorder(s),chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onerror=()=>{if(recSession===c){clearSession(c);recordingUI('录音中断，请重试')}};
+  recorder.onstop=()=>finishNote(c,new Blob(chunks,{type:recorder.mimeType||chunks[0]?.type||'audio/mp4'}));
+  recorder.start();c.live=true;const started=performance.now();
+  recordingUI('正在录音  0:00 / 1:00');
+  c.timer=setInterval(()=>{
+   const seconds=Math.floor((performance.now()-started)/1000);
+   if(seconds>=60){$('record').click();return}
+   $('liveTime').textContent='正在录音  '+formatTime(seconds)+' / 1:00';
+  },150)
+ }catch{
+  if(recSession===c){clearSession(c);recordingUI('麦克风不可用，请允许录音或选择录音文件')}
+ }
+};
+$('saveNote').onclick=()=>{
+ if(!myNote)return;
+ const a=document.createElement('a');a.href=myNote.src;a.download='我的圣诞祝福'+'.'+ 'wav';a.click()
+};
+$('importNote').onclick=()=>$('voiceFile').click();
+$('voiceFile').onchange=e=>{
+ const file=e.target.files[0];e.target.value='';if(!file||recSession||sendingNote)return;
+ stop();finishNote(recSession={},file)
+};
+$('removeNote').onclick=()=>{
+ if(!myNote||recSession||sendingNote)return;
+ stop();URL.revokeObjectURL(myNote.src);myNote=null;recordingUI()
+};
+window.addEventListener('pagehide',cancelRecording);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&recSession&&!recSession.finishing)cancelRecording()});
+const asCode=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+const asBytes=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0));
+const validTicket=t=>/^[a-z0-9]{8,11}-[a-f0-9-]{36}:[a-zA-Z0-9_-]{59}$/.test(t);
+async function requestNote(path,options={}){
+ const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),25000);
+ try{
+  const r=await fetch(noteAPI+path,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',...options,signal:abort.signal});
+  if(!r.ok)throw Error('unavailable');
+  return options.method==='POST'?await r.text():await r.arrayBuffer()
+ }finally{clearTimeout(timer)}
+}
+async function sendNote(note){
+ if(note.ticket&&Date.now()-note.savedAt<10*60*1000)return note.ticket;
+ const bytes=crypto.getRandomValues(new Uint8Array(44));
+ const key=await crypto.subtle.importKey('raw',bytes.slice(12),'AES-GCM',false,['encrypt']);
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,note.data);
+ const id=await requestNote('',{method:'POST',headers:{'Content-Type':'text/plain'},body:encrypted});
+ const ticket=id+':'+asCode(bytes);
+ if(!validTicket(ticket))throw Error('invalid');
+ note.ticket=ticket;note.savedAt=Date.now();return ticket
+}
+async function loadNote(note){
+ if(note.loading||note.src)return;
+ note.loading=true;note.failed=false;
+ try{
+  const [id,code]=note.ticket.split(':'),bytes=asBytes(code);
+  const key=await crypto.subtle.importKey('raw',bytes.slice(12),'AES-GCM',false,['decrypt']);
+  const sealed=await requestNote('/'+id);
+  if(sealed.byteLength>1930000)throw Error();
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,sealed);
+  note.src=noteURL(data)
+ }catch{note.failed=true}
+ finally{note.loading=false;if(current?.voice===note&&!speaking)voiceLabel()}
+}
+function voiceLabel(){
+ const note=current?.voice;
+ $('speak').textContent=!note?'听祝福':note.src?'听原声':note.loading?'加载中…':'重试原声';
+ $('speak').hidden=!note&&track<0&&!window.speechSynthesis;
+ $('letterVoice').hidden=!note;
+ $('letterVoice').textContent=note?.failed?'原声加载失败或已过期，仍然可以读信。':'有一段专门录给你的祝福'
+}
+function playOriginal(note){
+ if(!note.src){loadNote(note);voiceLabel();return}
+ track=-2;narrator.src=note.src;speaking=true;
+ $('audition').textContent='停止试听';$('speak').textContent='停止播放';
+ const here=epoch;
+ narrator.play().catch(()=>{if(speaking&&here===epoch&&narrator.paused){stop();notice('语音未播放，请再点一次')}})
+}
+
 function show(id){
- stop();epoch++;busy=false;$(scene).hidden=true;scene=id;$(id).hidden=false;$(id).scrollTop=0;
+ if(scene==='editor')cancelRecording();stop();epoch++;busy=false;$(scene).hidden=true;scene=id;$(id).hidden=false;$(id).scrollTop=0;
  document.body.classList.toggle('soft',!['home','present'].includes(id));
  back.hidden=source==='link'||['home','editor','share'].includes(id)&&!(id==='home'&&['edit','share'].includes(source));
  back.textContent=source==='share'?'返回分享':source==='edit'?'返回编辑':'回首页';
@@ -813,7 +998,7 @@ function music() {
     if(ctx.state==='suspended')ctx.resume();
     master.gain.value=1;
     if(!timer)timer=setInterval(()=>{
-      if(speaking||document.hidden||busy)return;
+      if(speaking||coinNode||document.hidden||busy)return;
       if(melody[beat])ring(melody[beat],0,.037);
       if(beat%8===0)ring([48,55,48,55,53,48,50,55][beat/8],0,.025);
       beat=(beat+1)%melody.length;
@@ -834,7 +1019,7 @@ function button(parent,label,handler){
 }
 function select(parent,i){Array.from($(parent).children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
 function update(){
- $('audition').textContent=texts.includes(tidy($('msg').value))?'试听女声':'试听设备朗读';
+ $('audition').textContent=myNote?'试听原声':texts.includes(tidy($('msg').value))?'试听女声':'试听设备朗读';
  $('count').textContent=$('msg').value.length+' / 160' }
 for(const [i,[label,text]] of writings.entries())button($('templates'),label,()=>{stop();if(i!==4||texts.includes(tidy($('msg').value))||!$('msg').value.trim())$('msg').value=text;select('templates',i);update();if(i===4)$('description').focus()});
 
@@ -855,22 +1040,24 @@ function valid(v){
  return Array.isArray(v)&&v.length>=5&&v.length<=8&&ok(v[0],12)&&ok(v[1],16)&&ok(v[2],160)&&Number.isInteger(v[3])&&v[3]>=-1&&v[3]<gifts.length&&(v[3]!==-1||(ok(v[6],14)&&safePhoto(v[7])))&&(v.length===5||typeof v[5]==='string'&&v[5].length<=36||v.length===6&&Array.isArray(v[5]))&&Array.isArray(v[4])&&v[4].length===4&&v[4].every(t=>ok(t,4));
 }
 function form(){
- for(const id of ['to','from','msg']){
+ if(recSession||sendingNote)return;
+ for(const id of (myNote?['to','from']:['to','from','msg'])){
  const input=$(id);if(!input.value.trim()){notice({to:'请填写收礼人的昵称',from:'请填写你的署名',msg:'请写一句祝福'}[id]);input.focus();return}
  }
  const values=id=>Array.from($(id).children,x=>x.value.trim()||x.placeholder);
  if(processing)return notice('照片还在处理中，请稍等');
- const data=[$('to').value.trim(),$('from').value.trim(),$('msg').value.trim(),selected,values('starFields'),$('description').value.trim()];
+ const data=[$('to').value.trim(),$('from').value.trim(),$('msg').value.trim()||'点一下「听原声」，有一段话想亲口说给你听。',selected,values('starFields'),$('description').value.trim()];
  if(selected===-1)data.push($('giftName').value.trim()||'神秘礼物',upload.large);
- return data;
+ if(myNote)data.voice=myNote;return data;
 }
 const toCode=v=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(v)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 function decode(str){
  if(!str.startsWith('#s=')||str.length>38000)return;
- try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(str.slice(3).split('.')[0].replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))));if(v.length===7&&v[3]===-1)v.push(str.split('.')[1]);if(valid(v))return Array.isArray(v[5])?v.slice(0,5):v}catch{}
+ const [base,ticket]=str.split('~');str=base;
+ try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(str.slice(3).split('.')[0].replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))));if(v.length===7&&v[3]===-1)v.push(str.split('.')[1]);if(valid(v)){if(ticket&&validTicket(ticket))v.voice={ticket};return Array.isArray(v[5])?v.slice(0,5):v}}catch{}
 }
 function start(v,where='start'){
- current=v||sample;source=where;
+ current=v||sample;source=where;if(current.voice&&!current.voice.src)loadNote(current.voice);
  const [name,from,text,g]=current;
  const title=v?(name.length<=5?name+'的圣诞礼物':'圣诞礼物到了'):'圣诞礼物邮局';
  one('h1').textContent=title;one('h1').style.fontSize=title.length>6?'min('+(84/title.length)+'vw,7.8 * var(--h),78px)':'';
@@ -963,18 +1150,30 @@ async function poster(v,link,num){
  for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(q.isDark(i,j))x.fillRect(X+(j+4)*scale,Y+(i+4)*scale,scale,scale);
  $('posterImage').src=c.toDataURL('image/png');$('posterImage').hidden=false;$('posterStatus').hidden=true;$('save').hidden=false;$('saveTip').hidden=false
 }
-function share(v){
+async function share(v){
+ if(sendingNote)return;
+ if(v.voice){
+  const here=epoch;
+  stop();sendingNote=true;recordingUI('正在加密保存原声…');
+  try{await sendNote(v.voice)}
+  catch{notice('语音保存失败，请重试或点「保存录音」单独发送');return}
+  finally{sendingNote=false;recordingUI()}
+  if(here!==epoch)return;
+ }
  shared=v;
  const photo=v[3]===-1;
- const root=location.origin+location.pathname+'#s='+toCode(photo?v.slice(0,7):v);
- url=root+(photo?'.'+v[7]:'');
+ const suffix=v.voice?'~'+v.voice.ticket:'';
+ const root=location.origin+location.pathname+(v.voice?'?v=voice54':'')+'#s='+toCode(photo?v.slice(0,7):v);
+ url=root+(photo?'.'+v[7]:'')+suffix;
  let scanLink=root;
  if(photo){
    let mini=upload.small;
-   if(mini.length+root.length+1>2050)mini=packPhoto($('myPicture'),2048-root.length,112);
+   if(mini.length+root.length+suffix.length+1>2050)mini=packPhoto($('myPicture'),2048-root.length-suffix.length,112);
    scanLink+='.'+mini;
  }
  $('saveTip').textContent=photo?'贺卡扫码看缩略图，复制完整链接看清晰版。链接较长，建议同时保存贺卡。':'长按保存礼物卡，扫码就能拆礼物';
+ scanLink+=suffix;
+ if(v.voice)$('saveTip').textContent='原声已附上，扫码或打开链接就能听，有效期 30 天。'+(photo?'扫码看缩略图。':'');
  $('url').value=url;$('url').hidden=true;
  $('posterStatus').hidden=false;$('posterStatus').textContent='正在制作礼物卡…';$('posterImage').hidden=$('save').hidden=$('saveTip').hidden=true;
  $('native').hidden=!navigator.share;
