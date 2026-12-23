@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>圣诞礼物邮局 · 兴趣卡互动样稿</title>
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#090f45"><meta name="description" content="写一封信，点亮四颗星，拆开三个心愿红包。把圣诞惊喜送给心里的人。"><link rel="icon" href="data:,"><link rel="preload" href="santa.webp" as="image"><style>* {box-sizing:border-box}
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#090f45"><meta name="description" content="写一封信，点亮四颗星，拆开三个模拟现金红包。把圣诞惊喜送给心里的人。"><link rel="icon" href="data:,"><link rel="preload" href="santa.webp" as="image"><style>* {box-sizing:border-box}
 :root {font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#fff9de;--h:1vh;--sky:#070f53}
 @supports(height:100dvh){:root{--h:1dvh}}
 body,h1,h2,p {margin:0}
@@ -280,7 +280,7 @@ details input{padding:.6em .25em;text-align:center}
 .heading h2{min-width:0;margin-right:.3em}
 .sign span{max-width:68%;text-align:right}#speak{flex:none}
 #stars.four span{padding:.35em .65em}#stars.four button{font-size:clamp(14px,min(4vw,2.75vh),26px)}
-.packet.used span{font-size:.15em;width:6em}#amount{font:900 .126em/1.7 "PingFang SC",sans-serif;white-space:nowrap}
+.packet.used span{font-size:.19em;width:4.3em}#amount{font:900 .245em/1.2 Arial,sans-serif;white-space:nowrap}
 #reread{background:#ffdf83;color:#872716;font-weight:bold}
 #toast{position:fixed;z-index:15;bottom:10%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;text-align:center;border-radius:25px;padding:.8em 1.2em;background:#10394df5;color:white;pointer-events:none}
 #toast:empty{display:none}
@@ -297,6 +297,9 @@ details input{padding:.6em .25em;text-align:center}
 #present .prize.globe{aspect-ratio:480/420}
 #present img{width:100%;height:100%;object-fit:contain}
 @media(max-height:420px){#home{gap:2.8vh;padding-top:1vh}#parcel{width:61vh}#home .intro{gap:1vh}#try{font-size:12px;margin-top:0;padding:.4em 1em}}
+
+.gameTip{font-size:clamp(14px,2vh,22px);color:#fff6de;margin-top:3vh;text-shadow:0 1px 5px #081448}
+#reward .pocket p{font-size:max(12px,.054em)}
 </style>
 </head>
 <body>
@@ -371,10 +374,10 @@ details input{padding:.6em .25em;text-align:center}
     <p class="owner"></p><h2 tabindex="-1">圣诞抱抱券</h2><div class="dashes"></div>
     <p>拿着这张券，找送你礼物的人<br>换一个大大的拥抱吧！</p><strong>随时有效 · 次数不限</strong>
   </div>
-  <button class="action" id="draw"><svg><use href="#gift"/></svg>拆心愿红包</button>
+  <button class="action" id="draw"><svg><use href="#gift"/></svg>抽现金红包</button>
 </section>
 <section id="packets" class="scene" hidden>
-  <h2 tabindex="-1">挑个心愿红包吧！</h2>
+  <h2 tabindex="-1">挑个现金红包吧！</h2>
   <p id="roundHint" class="sub">点一下，看看里面藏着什么</p>
   <div class="choices">
     <button class="packet" aria-label="拆开星星红包">
@@ -390,6 +393,7 @@ details input{padding:.6em .25em;text-align:center}
       <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="url(#gold)" stroke-linecap="round" stroke-width="7"><path id="flake" d="M50 5V95 M36 14L50 26L64 14 M36 86L50 74L64 86"/><use href="#flake" transform="rotate(60 50 50)"/><use href="#flake" transform="rotate(120 50 50)"/></g></svg>
     </button>
   </div>
+  <p class="gameTip">游戏模拟金额 · 不可提现</p>
 </section>
 <section id="reward" class="scene" hidden>
   <h2 tabindex="-1" aria-describedby="amount">圣诞快乐！</h2>
@@ -413,10 +417,10 @@ details input{padding:.6em .25em;text-align:center}
     <div class="legend between"><label for="msg">想说的话</label><span id="count"></span></div>
     <div id="templates" class="row"></div>
     <textarea id="msg" rows="4" maxlength="160" placeholder="写下想送给 TA 的祝福" required></textarea>
-    <details><summary>自定义星星和三个心愿红包</summary>
+    <details><summary>自定义四颗星</summary>
       <div class="legend">四颗星的名字</div><div class="row" id="starFields"></div>
-      <div class="legend">三个红包里的惊喜</div><div class="row" id="prizeFields"></div>
-      <small>游戏心愿，不涉及实际转账。</small>
+      
+      <small>三个模拟现金红包分别为 20 元、50 元、100 元，不涉及转账。</small>
     </details>
     <div class="actions"><button type="button" class="line" id="preview">预览</button><button class="action" id="create">生成专属礼物</button></div>
     <small>拿到链接的人都能看到内容，请用昵称。</small>
@@ -444,11 +448,73 @@ const writings=[
  ['给家人','每次听到你说“回来吃饭”，我就觉得，天再冷也没关系。\n这个圣诞节，换我给你做一顿热腾腾的饭。'],
  ['给恋人','今年最喜欢的时刻，是和你散步回家的那十分钟。\n想把这条路走得再慢一点，也想和你一起过好多好多次圣诞。']
 ];
-const sample=['小星星','圣诞老人','有一颗星星告诉我，你今年做了好多勇敢的事。\n\n我把四颗星和三个小心愿装进了礼物。愿你在每个普通的日子里，都能找到一点点惊喜。圣诞快乐！',0,['平安','快乐','勇气','温暖'],['电影券','甜品券','散步券']];
+const sample=['小星星','圣诞老人','有一颗星星告诉我，你今年做了好多勇敢的事。\n\n我把四颗星和三个小红包装进了礼物。愿你在每个普通的日子里，都能找到一点点惊喜。圣诞快乐！',0,['平安','快乐','勇气','温暖']];
 const pic=(i,mini=false)=>i?'gift'+i+(mini?'s':'')+'.webp':'globe.svg';
 const back=document.createElement('button');back.className='ghost';back.id='back';back.hidden=true;document.body.append(back);
 function notice(t){clearTimeout(noticeTimer);$('toast').textContent=t;noticeTimer=setTimeout(()=>$('toast').textContent='',2500)}
-function stop(){if(speaking){speaking=false;readNow=null;window.speechSynthesis?.cancel()}$('speak').textContent='听祝福'}
+const cash=[20,50,100];
+const soundURL=file=>file;
+const narrator=new Audio();
+narrator.preload='auto';
+let track=-1,coinNode=null;
+const coinClips=new Map();
+const tidy=s=>s.replace(/\s/g,'');
+const texts=[sample[2],...writings.map(w=>w[1])].map(tidy);
+function stop(){
+  if(coinNode){coinNode.stop();coinNode=null}
+  if(readNow){readNow=null;window.speechSynthesis?.cancel()}
+  if(!narrator.paused)narrator.pause();
+  speaking=false;$('speak').textContent='听祝福';
+}
+function prepareLetter(){
+ const idx=texts.indexOf(tidy(current[2]));
+ if(idx!==track){
+   track=idx;
+   if(track>=0)narrator.src=soundURL('note'+track+'.mp3');
+   else narrator.removeAttribute('src');
+ }
+ $('speak').hidden=track<0&&!('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window);
+}
+function prepareCash(){
+ if(!ctx)return;
+ for(const value of cash){
+  if(coinClips.has(value))continue;
+  const promise=fetch(soundURL('coin'+value+'.mp3')).then(r=>r.arrayBuffer())
+   .then(bytes=>new Promise((ok,fail)=>ctx.decodeAudioData(bytes,ok,fail)))
+   .catch(()=>{coinClips.delete(value);return null});
+  coinClips.set(value,promise)
+ }
+}
+async function announce(value){
+ if(!ctx||!enabled)return;
+ const here=epoch;prepareCash();const audio=await coinClips.get(value);
+ if(!audio||!enabled||here!==epoch||document.hidden)return;
+ const node=ctx.createBufferSource();node.buffer=audio;coinNode=node;
+ node.connect(master);node.onended=()=>{if(node===coinNode)coinNode=null};node.start(ctx.currentTime+.17)
+}
+function deviceReading(){
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){stop();notice('语音暂时无法播放，请再试一次');return}
+ const u=new SpeechSynthesisUtterance(current[0]+'，'+current[2]);readNow=u;
+ const voices=speechSynthesis.getVoices().filter(v=>/^zh[-_]CN|^cmn[-_]/i.test(v.lang));
+ const female=v=>/ting.?ting|mei.?jia|li.?mu|xiaoxiao|xiaoyi|xiaohan|yaoyao|huihui|kangkang.*female|siri.*female|女声|晓晓|婷婷|慧慧|瑶瑶|female/i.test(v.name);
+ const chosen=voices.find(v=>v.localService&&female(v))||voices.find(female)||voices.find(v=>v.localService&&!/yunxi|yunjian|kangkang|男声|male/i.test(v.name));
+ u.lang='zh-CN';if(chosen)u.voice=chosen;
+ u.pitch=chosen&&female(chosen)?1.07:1.17;u.rate=.94;
+ u.onend=()=>{if(u===readNow){readNow=null;stop()}};
+ u.onerror=()=>{if(u===readNow){readNow=null;stop();notice('此设备暂时不能朗读，请直接读信')}};
+ speechSynthesis.speak(u)
+}
+narrator.onended=()=>{stop();$('speak').textContent='再听一遍'};
+$('speak').onclick=()=>{
+ if(speaking)return stop();
+ speaking=true;$('speak').textContent='停止朗读';
+ if(track<0)return deviceReading();
+ const here=epoch;
+ narrator.currentTime=0;
+ narrator.play().catch(()=>{if(speaking&&here===epoch&&narrator.paused)deviceReading()})
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+
 function show(id){
  stop();epoch++;busy=false;$(scene).hidden=true;scene=id;$(id).hidden=false;$(id).scrollTop=0;
  document.body.classList.toggle('soft',!['home','present'].includes(id));
@@ -591,8 +657,8 @@ for(const [i,g] of gifts.entries()){
  const b=button($('gifts'),g[2],()=>{selected=i;select('gifts',i)});
  const img=new Image();img.alt='';img.loading='lazy';img.src=pic(i,true);b.prepend(img)
 }
-for(const [id,items,max] of [['starFields',sample[4],4],['prizeFields',sample[5],5]])items.forEach((v,i)=>{
- const el=document.createElement('input');el.maxLength=max;el.placeholder=v;el.value=v;el.setAttribute('aria-label',(max===4?'星星':'心愿红包')+(i+1));$(id).append(el)
+sample[4].forEach((v,i)=>{
+ const el=document.createElement('input');el.maxLength=4;el.placeholder=v;el.value=v;el.setAttribute('aria-label','星星'+(i+1));$('starFields').append(el)
 });
 $('msg').oninput=()=>{select('templates',-1);update()};
 $('templates').firstChild.click();select('gifts',0);
@@ -605,19 +671,19 @@ $('closeEdit').onclick=()=>{if(returnScene==='home')boot();else{source=editingFr
 $('editAgain').onclick=()=>{source='start';boot();editor()};
 function valid(v){
  const ok=(s,n)=>typeof s==='string'&&s.trim()&&s.length<=n;
- return Array.isArray(v)&&v.length===6&&ok(v[0],12)&&ok(v[1],16)&&ok(v[2],160)&&Number.isInteger(v[3])&&v[3]>=0&&v[3]<4&&[4,5].every(i=>Array.isArray(v[i])&&v[i].length===8-i&&v[i].every(t=>ok(t,i)));
+ return Array.isArray(v)&&(v.length===5||v.length===6)&&ok(v[0],12)&&ok(v[1],16)&&ok(v[2],160)&&Number.isInteger(v[3])&&v[3]>=0&&v[3]<4&&Array.isArray(v[4])&&v[4].length===4&&v[4].every(t=>ok(t,4));
 }
 function form(){
  for(const id of ['to','from','msg']){
  const input=$(id);if(!input.value.trim()){notice(id==='msg'?'写一句祝福吧':'请填好昵称和署名');input.focus();return}
  }
  const values=id=>Array.from($(id).children,x=>x.value.trim()||x.placeholder);
- return [$('to').value.trim(),$('from').value.trim(),$('msg').value.trim(),selected,values('starFields'),values('prizeFields')];
+ return [$('to').value.trim(),$('from').value.trim(),$('msg').value.trim(),selected,values('starFields')];
 }
 const toCode=v=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(v)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 function decode(str){
  if(!str.startsWith('#s=')||str.length>3000)return;
- try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(str.slice(3).replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))));if(valid(v))return v}catch{}
+ try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(str.slice(3).replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))));if(valid(v))return v.slice(0,5)}catch{}
 }
 function start(v,where='start'){
  current=v||sample;source=where;
@@ -639,7 +705,7 @@ function reset(){if(location.hash)history.replaceState(null,'',location.pathname
 back.onclick=()=>{if(source==='edit')show('editor');else if(source==='share')show('share');else reset()};
 function openGift(){
  if(scene!=='home'||busy)return;
- busy=true;$('home').classList.add('opening');chime([72,76,79,84,88]);
+ prepareLetter();busy=true;$('home').classList.add('opening');chime([72,76,79,84,88]);
  after(505,()=>{burst(W*.5,H*.5,false,92);chime([79,84,88,91])});
  after(1030,()=>{show('present');$('home').classList.remove('opening')});
 }
@@ -647,15 +713,6 @@ $('parcel').onclick=$('try').onclick=()=>{if(source==='start')source='demo';open
 $('unpack').onclick=()=>{if(!busy)openGift()};
 $('preview').onclick=()=>{const v=form();if(v)start(v,'edit')};
 $('read').onclick=()=>{show('letter');chime([76,79,84])};
-$('speak').hidden=!('speechSynthesis' in window&&'SpeechSynthesisUtterance' in window);
-$('speak').onclick=()=>{
- if(speaking)return stop();
- const u=new SpeechSynthesisUtterance(current[0]+'，'+current[2]);readNow=u;u.lang='zh-CN';u.rate=.94;
- const localVoice=speechSynthesis.getVoices().find(v=>v.localService&&/^zh[-_]CN/i.test(v.lang));
- if(localVoice)u.voice=localVoice;
- u.onend=()=>{if(u===readNow)stop()};u.onerror=()=>{if(u===readNow){stop();notice('此设备暂时不能朗读，请直接读信')}};speaking=true;$('speak').textContent='停止朗读';speechSynthesis.speak(u)
-};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 $('secret').onclick=()=>{
  $('stars').replaceChildren();$('guide').textContent='点亮四颗星，收下所有祝福';let n=0;
  for(const name of current[4]){
@@ -667,19 +724,19 @@ $('secret').onclick=()=>{
   });
   b.innerHTML='<svg viewBox="0 0 100 100"><use href="#star"/></svg><span></span>';b.lastChild.textContent=name;
  }
- show('wish');chime([79,84,88])
+ show('wish');chime([79,84,88]);prepareCash()
 };
 const packets=[...document.querySelectorAll('.packet')],labels=packets.map(b=>b.getAttribute('aria-label'));
 let prizes=[],n=0;
 function choose(){
  one('.choices').classList.remove('picked');
  packets.forEach((b,i)=>{
- b.classList.remove('chosen');b.disabled=b.classList.contains('used');b.firstElementChild.textContent=b.disabled?prizes[i]:'开';b.setAttribute('aria-label',b.disabled?'已拆开 '+prizes[i]:labels[i]);
+ b.classList.remove('chosen');b.disabled=b.classList.contains('used');b.firstElementChild.textContent=b.disabled?prizes[i]+'元':'开';b.setAttribute('aria-label',b.disabled?'已拆开 '+prizes[i]+'元':labels[i]);
  });
  $('roundHint').textContent=['第 1 次 · 三个红包都能拆','第 2 次 · 再选一个红包','第 3 次 · 拆开最后一个吧'][n];show('packets');chime([72,76,79,84])
 }
 $('draw').onclick=()=>{
- n=0;prizes=current[5].slice();for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[prizes[i],prizes[j]]=[prizes[j],prizes[i]]}
+ n=0;prizes=cash.slice();for(let i=2;i>0;i--){const j=Math.floor(Math.random()*(i+1));[prizes[i],prizes[j]]=[prizes[j],prizes[i]]}
  packets.forEach(b=>b.classList.remove('used'));choose()
 };
 $('nextDraw').onclick=choose;
@@ -687,11 +744,11 @@ packets.forEach((b,i)=>b.onclick=()=>{
  if(b.disabled||busy||scene!=='packets')return;
  busy=true;packets.forEach(t=>t.disabled=true);b.classList.add('chosen');one('.choices').classList.add('picked');chime([79,83,86]);
  after(640,()=>{
-  n++;b.classList.add('used');$('amount').textContent=prizes[i];
+  n++;b.classList.add('used');const unit=document.createElement('span');unit.textContent='元';$('amount').replaceChildren(String(prizes[i]),unit);
   one('#reward h2').textContent=n===3?'圣诞快乐！':'收到一份小惊喜！';
-  one('.money p').textContent='第 '+n+' 个心愿红包';one('.pocket p').textContent=n===3?'把这份好运分享给家人和朋友吧！':'还有 '+(3-n)+' 个红包等你拆！';
+  one('.money p').textContent='第 '+n+' 个现金红包';one('.pocket p').textContent='游戏模拟金额 · 不可提现';
   $('nextDraw').hidden=n===3;one('#nextDraw span').textContent=n===1?'再抽一个':'拆最后一个';
-  one('#reward .nav').hidden=n<3;show('reward');chime([72,76,79,84,88]);burst(W*.5,H*.43,false,85)
+  one('#reward .nav').hidden=n<3;show('reward');chime([72,76,79]);announce(prizes[i]);burst(W*.5,H*.43,false,prizes[i]===100?130:85)
  })
 });
 $('again').onclick=()=>{boot()};
