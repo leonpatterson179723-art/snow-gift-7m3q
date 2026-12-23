@@ -38,7 +38,7 @@ function show(){
  }else if(tab==='red'){
  content='<h2>小红书 · 五张图文</h2><p>点开图片长按保存原图，按顺序发布图文。</p>'+button('分享五张图片','pics',true)+'<div class="pics">'+[1,2,3,4,5].map(i=>'<a href="red'+i+'.jpg"><span>0'+i+'</span><img src="red'+i+'-s.jpg" alt="图文第'+i+'张"></a>').join('')+'</div>'+row(href('也可以用竖屏视频','game.mp4',false,true));
  }else{
- content=(yy?'<h2>佑佑的圣诞礼物</h2><p>把视频页发给朋友，看完就能制作自己的祝福。</p>'+row(href('看视频页',watch,true),button('复制视频页链接','watch'))+row(href('打开互动卡',card),button('复制卡片链接','card'))+'<p class="mini">单独下载的 MP4 不含网页按钮。</p>':'<h2>抖音 · 圣诞邮局玩法</h2><p>竖屏实录，约 39 秒。保存视频和封面后，从抖音相册选择发布。</p>')+
+ content=(yy?'<h2>佑佑的圣诞礼物</h2><p>把视频页发给朋友，看完就能制作自己的祝福。</p>'+row(href('看视频页',watch,true),button('复制视频页链接','watch'))+row(href('打开互动卡',card),button('复制卡片链接','card'))+'<p class="mini">单独下载的 MP4 不含网页按钮。</p>':'<h2>抖音 · 圣诞邮局玩法</h2><p>竖屏实录，约 37 秒。保存视频和封面后，从抖音相册选择发布。</p>')+
  '<video controls playsinline preload="none" poster="'+thumb.replace(".jpg","-s.jpg")+'" src="'+film+'"></video>'+(yy?row(href('制作同款 送祝福',make,true),button('复制制作链接','make')):'')+row(href('保存视频',film,!yy,true),href('打开封面',thumb),button('分享视频','film'))+'<p class="mini">如果无法直接保存，可用手机浏览器打开。</p>';
  }
  $('#view').innerHTML='<section>'+content+'</section><section><h2>'+(tab==='wechat'?'微信配文':'发布配文')+'</h2><article id="caption"></article>'+row(button('复制配文','text',true),tab==='wechat'?'':button('复制邮局链接','game'))+'<div id="fallback"></div></section>';

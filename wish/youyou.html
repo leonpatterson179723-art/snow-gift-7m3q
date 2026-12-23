@@ -306,9 +306,6 @@ details input{padding:.6em .25em;text-align:center}
 #editor .heading{border-bottom:1px solid #e7dfcf;padding-bottom:12px;margin-bottom:13px}
 #editor .heading h2,#editor label,#editor .legend{color:#402f25}
 #editor input,#editor textarea{background:#fff;border:1px solid #ddd4c6;border-radius:8px;padding:9px 10px}
-#editor .description{display:block;margin-top:12px}
-#editor .description input{margin-top:.34em}
-.description em{font-size:13px;font-weight:400;font-style:normal;color:#8b7563}
 #upload,#audition,.chosenLabel button{color:#176152;font-size:14px;font-weight:600;min-height:32px}
 #upload{background:#e4eee8;padding:0 12px;border-radius:8px}
 #upload:before{content:'＋';margin-right:3px}
@@ -567,7 +564,6 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
   <div class="sheet">
     <div class="heading"><h2 tabindex="-1">写一封圣诞信</h2><button type="button" class="quiet" id="closeEdit">返回</button></div>
     <div class="pair"><label>送给<input id="to" placeholder="对方的昵称" maxlength="12" autocomplete="off" required></label><label>署名<input id="from" placeholder="你的昵称" maxlength="16" autocomplete="off" required></label></div>
-    <label class="description">收礼人描述 <em>选填，会写在信的开头</em><input id="description" maxlength="36" placeholder="例如，总陪我练琴的外婆" autocomplete="off"></label>
     <div class="legend between"><span>挑一份礼物</span><button class="upload" id="upload" type="button">上传图片</button></div>
     <input type="file" id="imageFile" accept="image/*" hidden>
     <div id="categories" aria-label="礼物分类"></div>
@@ -1073,7 +1069,7 @@ function update(){
  $('audition').hidden=!myNote||!!recSession;
  $('audition').textContent='试听原声';
  $('count').textContent=$('msg').value.length+' / 160' }
-for(const [i,[label,text]] of writings.entries())button($('templates'),label,()=>{stop();if(i!==4||texts.includes(tidy($('msg').value))||!$('msg').value.trim())$('msg').value=text;select('templates',i);update();if(i===4)$('description').focus()});
+for(const [i,[label,text]] of writings.entries())button($('templates'),label,()=>{stop();if(i!==4||texts.includes(tidy($('msg').value))||!$('msg').value.trim())$('msg').value=text;select('templates',i);update();if(i===4)$('msg').focus()});
 
 sample[4].forEach((v,i)=>{
  const el=document.createElement('input');el.maxLength=4;el.placeholder=v;el.value=v;el.setAttribute('aria-label','星星'+(i+1));$('starFields').append(el)
@@ -1098,8 +1094,9 @@ function form(){
  }
  const values=id=>Array.from($(id).children,x=>x.value.trim()||x.placeholder);
  if(processing)return notice('照片还在处理中，请稍等');
- const data=[$('to').value.trim(),$('from').value.trim(),$('msg').value.trim()||'点一下「听原声」，有一段话想亲口说给你听。',selected,values('starFields'),$('description').value.trim()];
- if(selected===-1)data.push($('giftName').value.trim()||'神秘礼物',upload.large);
+ const data=[$('to').value.trim(),$('from').value.trim(),$('msg').value.trim()||'点一下「听原声」，有一段话想亲口说给你听。',selected,values('starFields')];
+ // Keep the legacy description slot empty so photo links retain their original format.
+ if(selected===-1)data.push('',$('giftName').value.trim()||'神秘礼物',upload.large);
  if(myNote)data.voice=myNote;return data;
 }
 const toCode=v=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(v)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -1245,6 +1242,7 @@ $('save').onclick=()=>{const a=document.createElement('a');a.href=$('posterImage
 $('native').onclick=async()=>{try{await navigator.share({title:'你收到一份圣诞礼物',url})}catch(e){if(e.name!=='AbortError')notice('可复制链接后分享')}};
 function boot(){start(sample,'link');one('#home .sub').textContent='雪橇上多了四个拥抱，快来找找看';one('#unpack span').textContent='帮佑佑拆礼物';$('try').hidden=false;}
 window.addEventListener('hashchange',boot);boot();
+if(source==='start'&&!location.hash&&new URLSearchParams(location.search).get('make')==='1')editor();
 
 image(asset('velvet.webp')).then(()=>document.documentElement.style.setProperty('--hero','url('+asset('velvet.webp')+')')).catch(()=>{});
 $('shareHome').onclick=async()=>{
