@@ -424,12 +424,6 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
 @media(max-height:620px){#home{gap:2.1vh;padding-top:7vh}#parcel{width:min(86vw,57vh)}#home h1.brand{font-size:min(11vw,8.7vh)}#home h1:not(.brand):before{display:none}#home #try{margin-top:0;padding:.3em 1em}#music,#shareHome{top:10px;width:36px;height:36px}}
 @media(max-height:460px){#home{padding-top:1vh;gap:1.4vh}#home h1.brand{font-size:8vh}#home .sub{font-size:3.5vh}#home .action{font-size:4vh;height:2.6em}#home #try{font-size:3.6vh}#parcel{width:63vh}#home .intro{gap:.3vh}#shareHome{right:60px}}
 @media(prefers-reduced-motion:reduce){#home.opening #parcel .base,#home.opening #parcel .group{animation:none}}
-#speakerPick{display:grid;align-items:center;grid-template-columns:auto 1fr 1fr;gap:8px;margin-top:12px;color:#553b2e;font-size:14px;font-weight:600}
-#speakerPick button{border:1px solid #ebdfcf;background:#fcf8f3;color:#745845;font-size:14px;border-radius:20px;padding:9px 3px;min-height:40px}
-#speakerPick button[aria-pressed=true]{color:white;background:#146049;border-color:#146049}
-#speakerPick button[aria-pressed=true]:before{content:'✓ ';font-weight:bold}
-#editorDevice,#letterDevice{color:#73563e;font-size:14px;font-weight:400;line-height:1.5;margin:9px 0 5px}
-:is(#editorDevice,#letterDevice) select{display:block;max-width:100%;width:100%;margin:5px 0;font-size:16px;border:1px solid #dac8aa;border-radius:10px;background:white;color:#164e3b;padding:8px}
 #editor .voiceTools{margin-top:6px}
 </style>
 </head>
@@ -466,7 +460,7 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
 <div class="world" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="garland" aria-hidden="true"></div>
-<button id="music" aria-label="关闭音乐" aria-pressed="true">
+<button id="music" aria-label="开启音乐" aria-pressed="false">
 <svg viewBox="0 0 32 32" fill="currentColor"><path d="M12 7L27 4V22L24 23V11L15 13V25L12 26Z"/><ellipse cx="9.7" cy="25" rx="5.3" ry="4" transform="rotate(-20 10 25)"/><ellipse cx="21.8" cy="22" rx="5.3" ry="4" transform="rotate(-20 22 22)"/><path id="slash" d="M5 4L28 28" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"/></svg>
 </button>
 <button id="shareHome" aria-label="分享链接"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M8 10l8-5M8 14l8 5"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg></button><main><section id="home" class="scene">
@@ -491,8 +485,7 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
 </section>
 <section class="scene scroll" id="letter" hidden>
   <article class="paper"><div class="sheet">
-    <div class="heading"><h2 tabindex="-1"></h2><button id="speak">听祝福</button></div>
-    <div id="letterDevice" hidden></div>
+    <div class="heading"><h2 tabindex="-1"></h2><button id="speak" hidden>听原声</button></div>
     <p id="letterVoice" hidden></p><p id="dedication" hidden></p><div id="words"><p></p></div>
     <div class="sign"><svg id="postmark" viewBox="0 0 110 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="32" cy="32" r="30" stroke-dasharray="3 2"/><circle cx="32" cy="32" r="26"/><path d="M25 23L32 13L39 23H36L43 33H39L47 43H17L25 33H21L28 23ZM32 44V50M27 50H37M52 24C70 13 87 36 109 23M52 32C70 21 87 44 109 31M52 40C70 29 87 52 109 39"/></g></svg><span id="signature"></span></div>
     <button id="secret"><svg><use href="#star"/></svg>点亮许愿星</button>
@@ -556,16 +549,8 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
     <div class="legend between"><label for="msg">想说的话</label><span id="count"></span><button type="button" id="record">录语音</button></div>
     <p id="liveTime" hidden></p><div id="templates" class="row"></div>
     <textarea id="msg" rows="4" maxlength="160" placeholder="写下想送给对方的祝福"></textarea>
-    <div id="narration">
-      <div id="speakerPick" role="group" aria-label="送礼人的声音">
-        <span>祝福配音</span>
-        <button type="button" aria-pressed="true">温柔女声</button>
-        <button type="button" aria-pressed="false">播音男声</button>
-      </div>
-      <div id="editorDevice" hidden></div>
-    </div>
     <div id="recordInfo" hidden><span id="recordStatus" role="status"></span><button type="button" id="removeNote">删除录音</button></div>
-    <div class="voiceTools"><button type="button" id="saveNote" hidden>保存录音</button><button type="button" id="importNote">选录音文件</button><input type="file" id="voiceFile" accept="audio/*" hidden><button type="button" id="audition">试听女声</button></div>
+    <div class="voiceTools"><button type="button" id="saveNote" hidden>保存录音</button><button type="button" id="importNote">选录音文件</button><input type="file" id="voiceFile" accept="audio/*" hidden><button type="button" id="audition" hidden>试听原声</button></div>
     <p id="voiceHelp">最多录 60 秒，生成前仅保存在本机。</p><p id="voiceHint" hidden>生成时加密上传。拿到链接或贺卡的人可听 30 天。删除草稿录音不会撤回已发出的原声。</p>
     <details><summary>自定义四颗星</summary>
       <div class="legend">四颗星的名字</div><div class="row" id="starFields"></div>
@@ -590,7 +575,7 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
 </main><canvas id="fx" aria-hidden="true"></canvas><div id="toast" role="status"></div><script>'use strict';
 const $=id=>document.getElementById(id),one=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let scene='home',busy=false,speaking=false,source='start',current,selected=0,noticeTimer,readNow,epoch=0;
+let scene='home',busy=false,speaking=false,source='start',current,selected=0,noticeTimer,epoch=0;
 const gifts=[['初雪水晶球','一起等一场漂亮的雪','水晶球'],['星际积木飞船','倒数三声，一起飞向星星！','飞船'],['冬日公主娃娃','带上新朋友，去参加圣诞舞会吧','娃娃'],['星光小礼服','穿上它，转个漂亮的圈吧','礼服']];
 const writings=[
  ['给孩子','这一年，你又学会了好多新本领。最想夸夸你的，是遇到难题还愿意再试一次。\n不管开心还是委屈，我都愿意听。圣诞快乐，宝贝！'],
@@ -739,142 +724,21 @@ function renderGift(v){
 const back=document.createElement('button');back.className='ghost';back.id='back';back.hidden=true;document.body.append(back);
 function notice(t){clearTimeout(noticeTimer);$('toast').textContent=t;noticeTimer=setTimeout(()=>$('toast').textContent='',2500)}
 const cash=[20,50,100];
-const soundURL=file=>file;
-const narrator=new Audio();
-narrator.preload='auto';
-let track=-1,coinNode=null,draftMale=false,runID=0;
-const coinClips=new Map();
 const tidy=s=>s.replace(/\s/g,'');
 const texts=[sample[2],...writings.map(w=>w[1])].map(tidy);
-const deviceMode=(male,text)=>male||!texts.includes(tidy(text));
-const speech=window.speechSynthesis;
-const preferred=new Map();
-const pinned=new WeakMap();
-const voiceKey=v=>v.voiceURI||v.name;
-function typeOfVoice(v){
- const name=v.name+' '+v.voiceURI;
- if(/^(Flo|Sandy|Shelley|Grandma)\b|female|女声|晓晓|晓伊|晓艺|晓涵|晓梦|晓辰|晓颜|婷婷|美嘉|慧慧|瑶瑶|xiao(xiao|yi|han|meng|chen|yan)|ting.?ting|mei.?jia|huihui|yaoyao/i.test(name))return 'f';
- if(/^(Eddy|Reed|Rocko|Grandpa)\b|\bmale\b|男声|云希|云健|云扬|云枫|云泽|云野|云皓|康康|李穆|李牧|彬彬|yun(xi|jian|yang|feng|ze|ye|hao)|kang.?kang|li.?mu|bin.?bin/i.test(name))return 'm';
- return '';
-}
-function optionsFor(male){
- const key=male?'m':'f';
- const list=(speech?.getVoices?.()||[]).filter(v=>/^(zh[-_]CN|zh[-_]Hans(?:[-_]CN)?|cmn(?:[-_]Hans)?(?:[-_]CN)?)$/i.test(v.lang)&&(!typeOfVoice(v)||typeOfVoice(v)===key));
- // Prefer a clear Mandarin news voice, with the user's explicit choice taking priority.
- const score=v=>{
-   const name=v.name+' '+v.voiceURI;
-   const fit=male?(/yun.?yang|云扬|新闻|播音|newscast/i.test(name)?16:
-     /yun.?jian|云健|云皓|yunhao/i.test(name)?12:
-     /yunxi|云希|^Reed\b|li.?mu|李穆|李牧/i.test(name)?8:
-     /^(Eddy|Rocko)\b|kang.?kang|康康/i.test(name)?5:0):
-     (/xiaoxiao|晓晓/i.test(name)?6:/ting.?ting|婷婷/i.test(name)?4:0);
-   return (typeOfVoice(v)===key?30:0)+fit+(v.localService?1:0)-(/grandpa|grandma/i.test(name)?5:0)
- };
- list.sort((a,b)=>score(b)-score(a));
- const chosen=list.find(v=>voiceKey(v)===preferred.get(key))||list.find(v=>typeOfVoice(v)===key);
- return {key,list,chosen}
-}
-function devicePanel(edit){
- const box=$(edit?'editorDevice':'letterDevice');
- const male=edit?draftMale:!!current?.male;
- const text=edit?$('msg').value:current?.[2];
- box.hidden=!text||!!(edit?myNote:current?.voice)||!deviceMode(male,text);
- if(box.hidden)return;
- const {key,list,chosen}=optionsFor(male);
- const who=male?'男声':'女声';
- const label=chosen?(male?'优先选用播音风格，实际男声由收听设备提供。':'改写后使用设备女声。想保留自己的声音，可以录语音。'):list.length?'系统未标注部分音色，请选一个普通话'+who+'试听。':'未找到普通话'+who+'，请在系统中添加语音或换浏览器。';
- const signature=JSON.stringify([key,label,list.map(voiceKey),chosen?.name]);
- if(box.dataset.signature===signature)return;
- box.dataset.signature=signature;box.textContent=label;
- if(list.length>1||list.length&&!chosen){
-   const menu=document.createElement('select');menu.setAttribute('aria-label','本机普通话'+who);
-   if(!chosen)menu.add(new Option('选择本机声音',''));
-   list.forEach((v,i)=>{
-     const name=v.name.replace(/^Microsoft /i,'').replace(/ Online.*$| - Chinese.*$| \(中文.*$/i,'');
-     const label=({yunxi:'云希',yunjian:'云健',yunyang:'云扬',yunhao:'云皓',yunze:'云泽',xiaoxiao:'晓晓',xiaoyi:'晓伊','ting-ting':'婷婷','li-mu':'李穆',kangkang:'康康'})[name.toLowerCase()]||name;
-     menu.add(new Option(label,String(i),false,v===chosen))
-   });
-   menu.onchange=()=>{
-    if(menu.value==='')return;
-    preferred.set(key,voiceKey(list[+menu.value]));
-    if(current)pinned.delete(current);
-    stop();
-   };
-   box.append(menu);
- }
-}
-speech?.addEventListener?.('voiceschanged',()=>{devicePanel(true);devicePanel(false)});
-[...$('speakerPick').children].slice(1).forEach((b,i)=>b.onclick=()=>{
- draftMale=i===1;
- for(const el of $('speakerPick').querySelectorAll('button'))el.setAttribute('aria-pressed',String(el===b));
- stop()
-});
+// Only an explicit tap can play a recording attached by the sender.
+const narrator=new Audio();
+let runID=0;
 function stop(){
  runID++;
- if(coinNode){coinNode.stop();coinNode=null}
- if(readNow){readNow=null;speech?.cancel()}
  if(!narrator.paused)narrator.pause();
  speaking=false;update();voiceLabel()
 }
-function prepareLetter(text=current[2]){
- const edit=scene==='editor';
- if(!edit&&current.voice){voiceLabel();return}
- const idx=(edit?draftMale:current.male)?-1:texts.indexOf(tidy(text));
- if(idx!==track){
-   track=idx;
-   if(idx>=0)narrator.src=soundURL('home-note'+idx+'.mp3');
-   else narrator.removeAttribute('src')
- }
- $('speak').hidden=false;
-}
-function prepareCash(){
- if(!ctx||current.voice||deviceMode(current.male,current[2]))return;
- for(const value of cash){
-  if(coinClips.has(value))continue;
-  const promise=fetch(soundURL('home-coin'+value+'.mp3')).then(r=>r.arrayBuffer())
-   .then(bytes=>new Promise((ok,fail)=>ctx.decodeAudioData(bytes,ok,fail)))
-   .catch(()=>{coinClips.delete(value);return null});
-  coinClips.set(value,promise)
- }
-}
-async function announce(value){
- if(!enabled||current.voice)return;
- if(deviceMode(current.male,current[2]))return deviceReading({20:'恭喜你，二十元！',50:'好消息，五十元！',100:'恭喜你，一百元！太棒了！'}[value]);
- if(!ctx)return;
- const here=epoch;prepareCash();const audio=await coinClips.get(value);
- if(!audio||!enabled||here!==epoch||document.hidden)return;
- const node=ctx.createBufferSource();node.buffer=audio;coinNode=node;
- node.connect(master);node.onended=()=>{if(node===coinNode)coinNode=null};node.start(ctx.currentTime+.17)
-}
-function deviceReading(award){
- const edit=scene==='editor',male=edit?draftMale:!!current.male;
- const voice=(!edit&&pinned.get(current))||optionsFor(male).chosen;
- if(!voice||!window.SpeechSynthesisUtterance){
-   stop();if(!award)notice('请先选择或安装普通话'+(male?'男声':'女声'));return
- }
- if(!edit)pinned.set(current,voice);
- const text=award||(edit?$('msg').value:current[2]);
- const u=new SpeechSynthesisUtterance(text);
- speaking=true;readNow=u;u.voice=voice;u.lang=voice.lang;// One utterance per letter. Lift the delivery for a prize without changing speakers.
- u.rate=male?(award?1.04:.98):.96;
- u.pitch=male?(award?1.10:1.04):1.04;
- u.onend=()=>{if(u===readNow){readNow=null;stop()}};
- u.onerror=()=>{if(u===readNow){readNow=null;stop();if(!award)notice('当前语音不可用，请检查设备的语音设置')}};
- try{speech.speak(u)}catch{u.onerror()}
-}
-narrator.onended=()=>{if(narrator.ended){stop();$('speak').textContent='再听一遍'}};
+narrator.onended=()=>{if(narrator.ended)stop()};
 $('audition').onclick=$('speak').onclick=()=>{
  if(speaking)return stop();
- const note=scene==='editor'?myNote:current.voice;if(note)return playOriginal(note);
- if(scene==='editor'){
-  if(!$('msg').value.trim())return notice('先写一句祝福吧');
-  prepareLetter($('msg').value);$('audition').textContent='停止试听'
- }else prepareLetter();
- speaking=true;$('speak').textContent='停止朗读';
- if(track<0)return deviceReading();
- const here=++runID;
- if(narrator.currentTime>0)narrator.currentTime=0;
- narrator.play().catch(()=>{if(speaking&&here===runID&&narrator.paused){stop();notice('祝福暂时没能播放，请再点一次')}})
+ const note=scene==='editor'?myNote:current?.voice;
+ if(note)playOriginal(note)
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 
@@ -1027,15 +891,14 @@ async function loadNote(note){
 }
 function voiceLabel(){
  const note=current?.voice;
- $('speak').textContent=!note?'听祝福':note.src?'听原声':note.loading?'加载中…':'重试原声';
- $('speak').hidden=false;
- devicePanel(false);
+ $('speak').textContent=note?.src?'听原声':note?.loading?'加载中…':'重试原声';
+ $('speak').hidden=!note;
  $('letterVoice').hidden=!note;
  $('letterVoice').textContent=note?.failed?'原声加载失败或已过期，仍然可以读信。':'有一段专门录给你的祝福'
 }
 function playOriginal(note){
  if(!note.src){loadNote(note);voiceLabel();return}
- track=-2;narrator.src=note.src;speaking=true;
+ narrator.src=note.src;speaking=true;
  $('audition').textContent='停止试听';$('speak').textContent='停止播放';
  const here=++runID;
  narrator.play().catch(()=>{if(speaking&&here===runID&&narrator.paused){stop();notice('语音未播放，请再点一次')}})
@@ -1134,7 +997,7 @@ addEventListener('resize',resize);
 resize();if(!reduce) requestAnimationFrame(draw);
 
 // A small music box, started by the first user gesture.
-let ctx,master,enabled=true,beat=0,timer;
+let ctx,master,enabled=false,beat=0,timer;
 const melody=[76,0,76,0,76,0,0,0,76,0,76,0,76,0,0,0,76,0,79,0,72,0,74,0,76,0,0,0,0,0,0,0,77,0,77,0,77,0,77,0,77,0,76,0,76,0,76,76,76,0,74,0,74,0,76,0,74,0,0,0,79,0,0,0];
 function ring(midi,delay=0,volume=.1) {
   if(!ctx||!enabled)return;
@@ -1157,7 +1020,7 @@ function music() {
     if(ctx.state==='suspended')ctx.resume();
     master.gain.value=1;
     if(!timer)timer=setInterval(()=>{
-      if(speaking||coinNode||document.hidden||busy)return;
+      if(speaking||document.hidden||busy)return;
       if(melody[beat])ring(melody[beat],0,.037);
       if(beat%8===0)ring([48,55,48,55,53,48,50,55][beat/8],0,.025);
       beat=(beat+1)%melody.length;
@@ -1178,9 +1041,8 @@ function button(parent,label,handler){
 }
 function select(parent,i){Array.from($(parent).children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
 function update(){
- $('audition').textContent=myNote?'试听原声':draftMale?'试听男声':deviceMode(false,$('msg').value)?'试听设备女声':'试听女声';
- $('narration').hidden=!!myNote||!!recSession;
- devicePanel(true);
+ $('audition').hidden=!myNote||!!recSession;
+ $('audition').textContent='试听原声';
  $('count').textContent=$('msg').value.length+' / 160' }
 for(const [i,[label,text]] of writings.entries())button($('templates'),label,()=>{stop();if(i!==4||texts.includes(tidy($('msg').value))||!$('msg').value.trim())$('msg').value=text;select('templates',i);update();if(i===4)$('description').focus()});
 
@@ -1209,13 +1071,13 @@ function form(){
  if(processing)return notice('照片还在处理中，请稍等');
  const data=[$('to').value.trim(),$('from').value.trim(),$('msg').value.trim()||'点一下「听原声」，有一段话想亲口说给你听。',selected,values('starFields'),$('description').value.trim()];
  if(selected===-1)data.push($('giftName').value.trim()||'神秘礼物',upload.large);
- if(myNote)data.voice=myNote;else data.male=draftMale;return data;
+ if(myNote)data.voice=myNote;return data;
 }
 const toCode=v=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(v)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 function decode(str){
  if(!str.startsWith('#s=')||str.length>38000)return;
- const [base,ticket]=str.split('~');const male=base.startsWith('#s=m.');str=male?'#s='+base.slice(5):base;
- try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(str.slice(3).split('.')[0].replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))));if(v.length===7&&v[3]===-1)v.push(str.split('.')[1]);if(valid(v)){v.male=male;if(ticket&&validTicket(ticket))v.voice={ticket};return Array.isArray(v[5])?v.slice(0,5):v}}catch{}
+ const [base,ticket]=str.split('~');str=base.replace(/^#s=m\./,'#s=');
+ try{const v=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(str.slice(3).split('.')[0].replaceAll('-','+').replaceAll('_','/')),x=>x.charCodeAt(0))));if(v.length===7&&v[3]===-1)v.push(str.split('.')[1]);if(valid(v)){if(ticket&&validTicket(ticket))v.voice={ticket};return Array.isArray(v[5])?v.slice(0,5):v}}catch{}
 }
 function start(v,where='start'){
  current=v||sample;source=where;if(current.voice&&!current.voice.src)loadNote(current.voice);
@@ -1224,7 +1086,7 @@ function start(v,where='start'){
  one('h1').classList.toggle('brand',!v);
  if(v)one('h1').textContent=title;
  else one('h1').innerHTML='<span>圣诞</span><i aria-hidden="true"></i><span>邮局</span>';one('h1').style.fontSize=title.length>6?'min('+(84/title.length)+'vw,7.8 * var(--h),78px)':'';
- one('#home .sub').textContent=v?(name.length<=5?'来自 '+from+' 的圣诞惊喜':'收件人 · '+name):'送一份会说话的圣诞礼物';
+ one('#home .sub').textContent=v?(name.length<=5?'来自 '+from+' 的圣诞惊喜':'收件人 · '+name):'送一份藏着祝福的圣诞礼物';
  one('#unpack span').textContent=v?'拆开礼物':'定制圣诞礼物';
  $('try').hidden=!!v;
  renderGift(current);
@@ -1237,7 +1099,7 @@ function reset(){if(location.hash)history.replaceState(null,'',location.pathname
 back.onclick=()=>{if(source==='edit')show('editor');else if(source==='share')show('share');else reset()};
 function openGift(){
  if(scene!=='home'||busy)return;
- prepareLetter();busy=true;$('home').classList.add('opening');chime([72,76,79,84,88]);
+ busy=true;$('home').classList.add('opening');chime([72,76,79,84,88]);
  after(505,()=>{burst(W*.5,H*.5,false,92);chime([79,84,88,91])});
  after(1030,()=>{show('present');$('home').classList.remove('opening')});
 }
@@ -1256,7 +1118,7 @@ $('secret').onclick=()=>{
   });
   b.innerHTML='<svg viewBox="0 0 100 100"><use href="#star"/></svg><span></span>';b.lastChild.textContent=name;
  }
- show('wish');chime([79,84,88]);prepareCash()
+ show('wish');chime([79,84,88])
 };
 const packets=[...document.querySelectorAll('.packet')],labels=packets.map(b=>b.getAttribute('aria-label'));
 let prizes=[],n=0;
@@ -1280,7 +1142,7 @@ packets.forEach((b,i)=>b.onclick=()=>{
   one('#reward h2').textContent=n===3?'圣诞快乐！':'收到一份小惊喜！';
   one('.money p').textContent='第 '+n+' 个现金红包';one('.pocket p').textContent='游戏模拟金额 · 不可提现';
   $('nextDraw').hidden=n===3;one('#nextDraw span').textContent=n===1?'再抽一个':'拆最后一个';
-  one('#reward .nav').hidden=n<3;show('reward');chime([72,76,79]);announce(prizes[i]);burst(W*.5,H*.43,false,prizes[i]===100?130:85)
+  one('#reward .nav').hidden=n<3;show('reward');chime([72,76,79]);burst(W*.5,H*.43,false,prizes[i]===100?130:85)
  })
 });
 $('again').onclick=()=>{boot()};
@@ -1323,7 +1185,7 @@ async function share(v){
  shared=v;
  const photo=v[3]===-1;
  const suffix=v.voice?'~'+v.voice.ticket:'';
- const root="https://leonpatterson179723-art.github.io/snow-gift-7m3q/wish/?v=home54"+'#s='+(v.male?'m.':'')+toCode(photo?v.slice(0,7):v);
+ const root="https://leonpatterson179723-art.github.io/snow-gift-7m3q/wish/?v=quiet54"+'#s='+toCode(photo?v.slice(0,7):v);
  url=root+(photo?'.'+v[7]:'')+suffix;
  let scanLink=root;
  if(photo){
