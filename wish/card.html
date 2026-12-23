@@ -615,7 +615,7 @@ const sets=[
 ];
 gifts.push(...sets);categories[2][1]=sets.map(g=>g[2]);
 const firstItem=index=>index===2?54:index?4+(index-1)*10:0;
-const asset=file=>file;
+const asset=file=>/^(item|thumb)/.test(file)?file+'?v=glow40':file;
 const pic=(i,mini=false)=>asset(i===0?'globe.svg':i<4?'gift'+i+(mini?'s':'')+'.webp':'item'+i+'.webp');
 let upload=null,processing=false,category=0;
 function selectGift(i){
@@ -1234,7 +1234,7 @@ async function share(v){
  shared=v;
  const photo=v[3]===-1;
  const suffix=v.voice?'~'+v.voice.ticket:'';
- const root="https://leonpatterson179723-art.github.io/snow-gift-7m3q/wish/?v=smile54"+'#s='+toCode(photo?v.slice(0,7):v);
+ const root="https://leonpatterson179723-art.github.io/snow-gift-7m3q/wish/?v=glow40"+'#s='+toCode(photo?v.slice(0,7):v);
  url=root+(photo?'.'+v[7]:'')+suffix;
  let scanLink=root;
  if(photo){
