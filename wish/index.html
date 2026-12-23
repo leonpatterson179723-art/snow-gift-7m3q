@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" translate="no" class="notranslate">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="google" content="notranslate"><meta property="og:locale" content="zh_CN">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>北极圣诞邮局 · 定制一份会动的礼物</title>
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#090f45"><meta name="description" content="写一封信，点亮四颗星，拆开三个模拟现金红包。把圣诞惊喜送给心里的人。"><link rel="icon" href="data:,"><link rel="preload" href="santa.webp" as="image"><style>* {box-sizing:border-box}
@@ -458,7 +458,7 @@ details input{padding:.6em .25em;text-align:center}
 </section>
 
 <section class="scene scroll" id="editor" hidden>
-<form id="letterForm" class="paper">
+<form id="letterForm" class="paper" novalidate>
   <div class="sheet">
     <div class="heading"><h2 tabindex="-1">写一封圣诞信</h2><button type="button" class="quiet" id="closeEdit">返回</button></div>
     <div class="pair"><label>送给<input id="to" placeholder="对方的昵称" maxlength="12" autocomplete="off" required></label><label>署名<input id="from" placeholder="你的昵称" maxlength="16" autocomplete="off" required></label></div>
@@ -472,7 +472,7 @@ details input{padding:.6em .25em;text-align:center}
     <div id="customGift" hidden><img alt="我的礼物" id="myPicture"><label>给礼物起个名字<input id="giftName" maxlength="14" placeholder="神秘礼物"></label></div>
     <div class="legend between"><label for="msg">想说的话</label><span id="count"></span></div>
     <div id="templates" class="row"></div>
-    <textarea id="msg" rows="4" maxlength="160" placeholder="写下想送给 TA 的祝福" required></textarea>
+    <textarea id="msg" rows="4" maxlength="160" placeholder="写下想送给对方的祝福" required></textarea>
     <div class="extras"><button type="button" id="audition">试听女声</button></div>
     <details><summary>自定义四颗星</summary>
       <div class="legend">四颗星的名字</div><div class="row" id="starFields"></div>
@@ -856,7 +856,7 @@ function valid(v){
 }
 function form(){
  for(const id of ['to','from','msg']){
- const input=$(id);if(!input.value.trim()){notice(id==='msg'?'写一句祝福吧':'请填好昵称和署名');input.focus();return}
+ const input=$(id);if(!input.value.trim()){notice({to:'请填写收礼人的昵称',from:'请填写你的署名',msg:'请写一句祝福'}[id]);input.focus();return}
  }
  const values=id=>Array.from($(id).children,x=>x.value.trim()||x.placeholder);
  if(processing)return notice('照片还在处理中，请稍等');
@@ -984,7 +984,7 @@ function share(v){
 $('letterForm').onsubmit=e=>{e.preventDefault();const v=form();if(v)share(v)};
 $('playMine').onclick=()=>start(shared,'share');
 $('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText(url);notice('链接已复制，发给 TA 就好啦')}catch{
+ try{await navigator.clipboard.writeText(url);notice('链接已复制，发给收礼人就好啦')}catch{
  $('url').hidden=false;$('url').select();$('url').setSelectionRange(0,url.length);
  try{if(document.execCommand('copy'))return notice('链接已复制')}catch{}
  notice('长按下方链接即可复制')
