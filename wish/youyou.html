@@ -319,7 +319,6 @@ details input{padding:.6em .25em;text-align:center}
 #gifts button[aria-pressed=true]:after{content:'✓';position:absolute;right:5px;top:5px;display:grid;place-items:center;width:21px;height:21px;color:white;border-radius:50%;font:bold 15px Arial;background:#145641;border:1px solid #fff}
 #gifts button[aria-pressed=true] :is(.tile,img:not(.tile img)){outline:2px solid #165f4c;outline-offset:0}
 #gifts button>img,#gifts .tile{width:100%;display:block;position:relative;aspect-ratio:1;overflow:hidden;margin:0 auto 6px;border-radius:9px;background:#efe6d8}
-#gifts button>img{background:#162849}
 #gifts .tile img{position:absolute;width:500%;max-width:none;height:200%;aspect-ratio:auto;object-fit:fill;margin:0;display:block}
 .chosenLabel{display:flex;align-items:center;gap:10px;font-size:13px;color:#615046;margin:5px 0 0;flex-wrap:wrap;row-gap:0}
 .chosenLabel strong:before{content:'已选 · ';font-weight:400;color:#947e6c}
@@ -342,6 +341,7 @@ details input{padding:.6em .25em;text-align:center}
 #editor small{line-height:1.55;font-size:13px}
 #dedication{font-size:.92em;line-height:1.55;color:#1a6251;overflow-wrap:anywhere;margin-bottom:1em}
 #present .prize.square,#present .prize.photo{aspect-ratio:1;width:min(76vw,48vh,500px)}
+#present .prize.square img{aspect-ratio:inherit}
 #present .prize.square img,#present .prize.photo img{border-radius:4%;box-shadow:0 15px 36px #05092b88;border:5px solid #fff8ee;background:#fff8ee;object-fit:contain}
 #present h2{max-width:91vw;overflow-wrap:anywhere}
 @media(max-width:355px){#editor .sheet{padding:13px}#templates button{font-size:13px}#categories button{font-size:14px}.chosenLabel{gap:5px}}
@@ -643,6 +643,15 @@ gifts.push(...sets);categories[2][1]=sets.map(g=>g[2]);
 const firstItem=index=>index===2?54:index?4+(index-1)*10:0;
 const asset=file=>/^(item|thumb)/.test(file)?file+'?v=glow40':file;
 const pic=(i,mini=false)=>asset(i<4?'classic'+i+(mini?'s':'')+'.webp':'item'+i+'.webp');
+const giftPreviews={};
+function giftImage(el,id,src){
+ const preview=giftPreviews[id];
+ el.style.backgroundImage=preview?'url('+preview+')':'';
+ el.style.backgroundSize='cover';
+ el.onload=()=>{el.style.backgroundImage=''};
+ el.onerror=()=>{el.onerror=null;if(preview)el.src=preview};
+ el.src=src;
+}
 let upload=null,processing=false,category=0;
 function selectGift(i){
  selected=i;
@@ -650,7 +659,7 @@ function selectGift(i){
  $('customGift').hidden=!custom;$('usePhoto').hidden=!upload||custom;
  $('picked').textContent=custom?'我的照片':gifts[i][0];
  for(const b of $('gifts').children)b.setAttribute('aria-pressed',String(Number(b.dataset.item)===i));
- $('detailPic').src=custom?fromPhoto(upload.large):pic(i);
+ giftImage($('detailPic'),i,custom?fromPhoto(upload.large):pic(i));
  $('detailPic').alt=$('picked').textContent;
 }
 function displayCategory(index){
@@ -665,13 +674,20 @@ function displayCategory(index){
       b.scrollIntoView({block:'nearest',inline:'nearest',behavior:reduce?'instant':'smooth'})
    });
    b.dataset.item=i;b.setAttribute('aria-label',gifts[i][0]);b.setAttribute('aria-pressed',String(i===selected));
-   const img=new Image();img.alt='';img.decoding='async';img.loading='lazy';
-   if(i<4){img.src=pic(i,true);b.prepend(img)}
-   else {
-     const slot=document.createElement('span');
-     slot.className='tile';img.src=asset(index===2?'toys.webp':'thumb'+index+'.webp');
-     img.style.left=-(n%5)*100+'%';img.style.top=n<5?'0':'-100%';slot.append(img);b.prepend(slot)
-   }
+   const img=new Image();
+   img.alt='';img.src=giftPreviews[i];b.prepend(img);
+   // Upgrade each tile only after its larger image is ready. Never hide the
+   // built-in preview while the network is unavailable or the category changes.
+   const hi=new Image();
+   hi.alt='';
+   hi.onload=()=>{
+     if(!b.isConnected)return;
+     if(i<4){img.replaceWith(hi);return}
+     const slot=document.createElement('span');slot.className='tile';
+     hi.style.left=-(n%5)*100+'%';hi.style.top=n<5?'0':'-100%';
+     slot.append(hi);img.replaceWith(slot)
+   };
+   hi.src=i<4?pic(i,true):asset(index===2?'toys.webp':'thumb'+index+'.webp');
  });
 }
 $('enlarge').onclick=()=>{
