@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate"><meta property="og:locale" content="zh_CN">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>北极圣诞邮局 · 定制一份会动的礼物</title>
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#ffffff"><meta name="description" content="写一封信，点亮四颗星，拆开三个模拟现金红包。把圣诞惊喜送给心里的人。"><link rel="icon" href="data:,"><style>* {box-sizing:border-box}
+:root {font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#fff9de;--h:1vh;--sky:#070f53}
+@supports(height:100dvh){:root{--h:1dvh}}
+body,h1,h2,p {margin:0}
+body {background:var(--sky);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+button {color:inherit;font:inherit;background:none;cursor:pointer;touch-action:manipulation;border:0;padding:0}
+button:focus-visible {outline:4px solid #ffdb4f;outline-offset:6px}
+h2:focus{outline:none}
+[hidden] {display:none!important}
+svg {display:block;width:1.24em;height:1.24em;overflow:visible}
+body>svg {width:0;height:0}
+canvas,.world,#garland,main,.scene {position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+body,main {height:calc(100 * var(--h))}
+.scene{display:flex;flex-direction:column;align-items:center;text-align:center}.sheet{text-align:left}.heading{display:flex;align-items:center;justify-content:space-between}h2{line-height:1.35;letter-spacing:.025em}.action{height:2.72em}body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+h1{font-size:min(12vw,8.2 * var(--h),92px);width:auto;font-weight:1000;letter-spacing:.04em;line-height:1.4;color:#fff4bd;text-shadow:0 .065em 0 #ffbc56,0 .14em 0 #b12716,0 .17em .1em #360322;-webkit-text-stroke:.16em #c13822;paint-order:stroke fill}
+#parcel{width:min(97vw,74 * var(--h),840px)}
+.scroll{justify-content:safe center;overflow:auto;overscroll-behavior:contain;padding: max(66px,8vh) 0 26px;scrollbar-width:none}
+.scroll .paper,.scroll .coupon{flex:none}#editor .paper,#share .paper{width:min(94vw,510px);font-size:16px}
+#editor .sheet,#share .sheet{padding:1.05em 1em 1.15em}#editor .heading,#share .heading{margin-bottom:.8em}
+#editor .heading h2,#share .heading h2{font-size:1.38em}
+.quiet{background:#f3e6cb;color:#755137;font-size:14px;padding:.5em 1em}
+#editor .row,.pair,.actions,.between,.shareLinks{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pair>*,.row>*{flex:1;min-width:0}label,.legend{font-weight:700;color:#793626}
+.legend{margin-top:.85em;margin-bottom:.42em}
+input,textarea{font:inherit;font-size:16px;color:#44282a;border-radius:10px;border:1px solid #dfc9a7;background:#fffef9;width:100%;padding:.61em .56em;display:block;user-select:text}
+input:focus,textarea:focus{outline:2px solid #c54930;outline-offset:0}
+.pair input{margin-top:.34em}
+#count,small{font-size:14px;color:#886045;font-weight:400}
+small{display:block;text-align:center;margin-top:.8em}
+#gifts button{font-size:14px;font-weight:bold;color:#633523;padding-bottom:.3em;border-radius:11px;overflow:hidden;border:2px solid transparent;background:#f6e7cb}
+#gifts button[aria-pressed=true]{border-color:#c32e23;background:#c32e23;color:white}
+#gifts img{width:100%;aspect-ratio:1.36;object-fit:cover;display:block;background:#153675;margin-bottom:.15em}
+#gifts img[src="globe.svg"]{object-fit:contain}
+#templates button{padding:.46em 0;background:#f6e5ca;color:#864f30;border-radius:22px;font-size:14px;font-weight:650}
+#templates button[aria-pressed=true]{background:#216854;color:white}
+textarea{resize:vertical;margin:.55em 0;line-height:1.48}
+summary{cursor:pointer;font-weight:bold;font-size:15px;color:#176151;padding:.6em 0}
+details[open]{padding-bottom:.75em}
+details input{padding:.6em .25em;text-align:center}
+.actions{margin-top:.85em;gap:.8em}.actions .action,#nextDraw{font-size:18px;min-width:0;padding:0 1em}
+.actions .action{flex:1}
+.line{border:1.5px solid #a53922;color:#992b15;font-weight:700;border-radius:3em;min-width:4.8em;height:2.9em}
+#words p{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+.sign span,.heading h2,.owner{overflow-wrap:anywhere;white-space:normal}
+.heading h2{min-width:0;margin-right:.3em}
+.sign span{max-width:68%;text-align:right}#speak{flex:none}
+#toast{position:fixed;z-index:15;bottom:10%;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;text-align:center;border-radius:25px;padding:.8em 1.2em;background:#10394df5;color:white;pointer-events:none}
+#toast:empty{display:none}
+@media(max-height:560px){#home{gap:3vh}#parcel{width:65vh}#try{font-size:14px}#home h1{font-size:8vh}#back{font-size:13px;padding:.5em .9em}#home .sub{font-size:3.3vh}#present .globe{width:46vh}}
+@media(max-width:355px){#editor .sheet{padding:.8em}#templates,#gifts{gap:4px!important}.actions .action{font-size:16px}.actions{gap:6px}.line{min-width:4em}}
+@media(max-aspect-ratio:1/1){#stars.four span{font-size:.96em}}
+@media(max-height:420px){#home{gap:2.8vh;padding-top:1vh}#parcel{width:61vh}#home .intro{gap:1vh}#try{font-size:12px;margin-top:0;padding:.4em 1em}}
+
+#editor,#share{padding:max(14px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom))}
+#editor .paper{background:#f9f5ed;border-radius:19px;padding:0;box-shadow:0 12px 46px #050b32a6}
+#editor .sheet{background:#fffcf6;border-radius:19px;padding:18px}
+#editor .heading{border-bottom:1px solid #e7dfcf;padding-bottom:12px;margin-bottom:13px}
+#editor .heading h2,#editor label,#editor .legend{color:#402f25}
+#editor input,#editor textarea{background:#fff;border:1px solid #ddd4c6;border-radius:8px;padding:9px 10px}
+#upload,#audition,.chosenLabel button{color:#176152;font-size:14px;font-weight:600;min-height:32px}
+#upload{background:#e4eee8;padding:0 12px;border-radius:8px}
+#upload:before{content:'＋';margin-right:3px}
+#categories{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid #e4dacb;margin-bottom:12px}
+#categories button{color:#7b695c;font-size:15px;height:36px;border-bottom:2px solid transparent}
+#categories button[aria-pressed=true]{border-bottom-color:#165f4c;color:#165f4c;font-weight:bold}
+#gifts{display:flex;gap:9px;scroll-snap-type:x mandatory;overflow-x:auto;scrollbar-width:none;padding:2px;overscroll-behavior-x:contain}
+#gifts::-webkit-scrollbar{display:none}
+#gifts button,#gifts button[aria-pressed=true]{flex:none;width:29%;border:0;background:none;border-radius:0;scroll-snap-align:start;position:relative;color:#574739;font-weight:500;overflow:visible;padding:0}
+#gifts button[aria-pressed=true]{color:#125644;font-weight:700}
+#gifts button[aria-pressed=true]:after{content:'✓';position:absolute;right:5px;top:5px;display:grid;place-items:center;width:21px;height:21px;color:white;border-radius:50%;font:bold 15px Arial;background:#145641;border:1px solid #fff}
+#gifts button[aria-pressed=true] :is(.tile,img:not(.tile img)){outline:2px solid #165f4c;outline-offset:0}
+#gifts button>img,#gifts .tile{width:100%;display:block;position:relative;aspect-ratio:1;overflow:hidden;margin:0 auto 6px;border-radius:9px;background:#efe6d8}
+#gifts .tile img{position:absolute;width:500%;max-width:none;height:200%;aspect-ratio:auto;object-fit:fill;margin:0;display:block}
+.chosenLabel{display:flex;align-items:center;gap:10px;font-size:13px;color:#615046;margin:5px 0 0;flex-wrap:wrap;row-gap:0}
+.chosenLabel strong:before{content:'已选 · ';font-weight:400;color:#947e6c}
+.chosenLabel .arrows{display:flex;gap:6px;margin-left:auto;order:4}
+.arrows button{font:24px/1 Arial;color:#745946;width:35px;background:#f3ede3;border-radius:7px}
+#removeImage{color:#993224}
+#detail{padding:12px;background:#fffcf6;margin:auto;width:min(92vw,60vh,480px);color:#402f25;border:0;border-radius:15px}
+#detail::backdrop{background:#0a102bba}
+#detailPic{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#eee6d9;border-radius:8px;margin-bottom:10px}
+#detailName{overflow-wrap:anywhere}
+#customGift{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:12px;padding-top:8px}
+#myPicture{width:74px;height:74px;object-fit:contain;border-radius:8px;background:#eee6d9}
+#giftName{margin-top:5px}
+#templates{gap:5px}#templates button{font-size:14px;border-radius:7px;background:#f2ede5;color:#6b5240}
+#templates button[aria-pressed=true]{background:#185d4c;color:white}
+#editor .extras{float:right;padding-top:3px}
+#editor .actions{margin-top:10px}
+#editor .actions .action{background:#a22b29;color:white;text-shadow:none;box-shadow:none;border:0}
+#editor .actions button{border-radius:11px}
+#editor small{line-height:1.55;font-size:13px}
+@media(max-width:355px){#editor .sheet{padding:13px}#templates button{font-size:13px}#categories button{font-size:14px}.chosenLabel{gap:5px}}
+@media(max-height:480px){#present .prize.square,#present .prize.photo{width:min(60vw,41vh)}}
+#count{margin-left:auto;font-size:13px}
+#record{min-height:36px;font-size:14px;position:relative;color:white;background:#a22b29;padding:0 13px 0 30px;font-weight:650;border-radius:24px}
+#record:before{content:"";position:absolute;width:6px;height:10px;border-radius:6px;left:14px;top:10px;background:currentColor}
+#record:after{content:"";position:absolute;left:11px;top:16px;border:1.5px solid;border-top:0;border-radius:0 0 10px 10px;width:9px;height:6px}
+#record.live:before{width:11px;height:11px;border-radius:2px;left:12px;top:12px}
+#record.live:after{display:none}
+#editor button:disabled{opacity:.6}
+.voiceTools,#recordInfo{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.voiceTools button,#removeNote{font-weight:650;color:#176152;min-height:36px}
+#recordInfo{background:#f7ead8;padding:4px 10px;border-radius:10px;min-height:44px}
+#removeNote{color:#a22b29;flex-shrink:0}
+#voiceHint{font-size:13px;line-height:1.65;color:#806652}
+@media(max-width:355px){#record{padding-right:9px;font-size:13px}#editor .between{gap:4px}}
+
+#voiceHelp,#liveTime{font-size:13px;color:#806652;margin:.15em 0 .42em}
+#liveTime{font-weight:700;color:#a22b29;font-size:16px;margin:.45em 0;font-variant-numeric:tabular-nums}
+#saveNote{order:1}#audition{order:2}
+:root{--sky:#fff;--ink:#604832;--wine:#b10d23;--fir:#225644;--gold:#ae813e;color:var(--ink)}
+#home h1 i,#home h1:not(.brand):before,#editor .heading h2:before,#share .heading h2:before{content:'';display:inline-block;background:var(--circlet) center/contain no-repeat;width:1.55em;height:1.55em;vertical-align:middle}
+#home .action,.scene .action,#editor .actions .action{font-weight:650;letter-spacing:.05em;background:linear-gradient(112deg,#c92231,#ac061b);color:white;text-shadow:none;border:0;box-shadow:0 7px 18px #9a1c2221}
+#editor .paper,#share .paper,#letter .paper,.coupon{box-shadow:0 12px 55px #66502d16,0 1px 5px #a8997d18;border:1px solid #eadcc7;background:#fff;border-radius:22px}
+#editor .sheet,#share .sheet,#letter .sheet{background:#fff}
+#editor .heading h2:before,#share .heading h2:before{width:1.6em;height:1.6em;margin-right:.26em}
+#editor .heading h2,#share .heading h2,.paper h2{color:#976e38}
+#editor .heading{padding-bottom:9px;margin-bottom:10px}
+#editor .heading h2,#share .heading h2{font-weight:650}
+#editor button#record,#speak,.coupon strong{background:#b80e24;color:white}
+#editor .voiceTools{margin-top:6px}:root{--circlet:url(data:image/webp;base64,UklGRiQDAABXRUJQVlA4IBgDAAAQDwCdASo0ADQAPrFKnEmnJKKhMfjraOAWCWwAyySAxME/tE3LfOe23G4A3lH0HelKn2TMztVSe7VCzdgR/AGTEz9bDx8Ybe2x6EYHYjAMJv4F35KXbUtBDwQi8zB332C6qJnc4BguJ+g4vfDFmxye0VAc1zfCKkmqfXVD9+ZPn4AA/vssXQe8OA6fxp6PEo2euyUJmRYOEctWt+uDtVGFJqiPtNxaThmWSvB+0Rw4HJLB//Brgm4Q2nn+egzP6bvEK3a4KPuwADP5ekFfceRNNB+Qjpj5AdpB3vs17N6ITUlPQltzzpkbEAEIpGHICr4baYOqmJEWE/+k6mXatS5CqFj9qUN497mrHf3uRg3OH8Iw0+e697egUDvMKfDX5MPL2sSjaJ637a3PJPks6sDFZHZfKFZ1e95iEu/oH7+rtIXtf7Qf0CkCa1g4yFsPw5X7QoFnGBMar54+sFI0VTb75BWqzeeyaCnUsmkKbJGWe77IjUOhnqXeM5w2Sq50y+XHvv7ZyLvS2tsov+QpVusFYesJRGB+QxGci46YVI/Cj52MxU8x+4vfsqkG7QeDdXTWfFHrCReqVQpgBfod6208qGCMnssI0ZtVozHhlQ6/pHt4HRE7nRREhTMdY9vAPowKzg3AfRmd6VJrZaqUYTvQbzdGRAqBFljarxAYm7EFgcOvx8QKOaIQZ1gMAMUuCQz1EGc4K9jk4pWnmsdsDSNNAxNWe/3HQVoYjxAJrdea68PtjJuXs2tOAPmupqUTcrhMzRB0PlLIMGvgN4rPFRtRZ3n9Cr5mIBrZ0QhhoGVbMGgEHHLngaXylCRUcbovkKipG6nfz2Xyu8ODN88okZ7wuj3Y9E/ZrYMPzI1I7JPNy+k0Z8tE/DJLlnfLva6YKLpEPFSWTJ4EZ+BIT6iwzzWGX2UZVFglByuzYObYNDePiB8tLwrv5Oj95D7u+Whxl/pZXdz1uStaWit/LPJtISOyvSYYLSxN14/5Ruq+RgofsjaGv4DY0mlij19ixeI+ztRagFVYFxS6EEt4q8I3fhUCiELSQQAAAAA=)}#editor{z-index:5}#editor,#editor .paper{animation:none}.starting :is(#music,#shareHome,#home){visibility:hidden}#quickStatus{position:fixed;z-index:18;bottom:12%;left:50%;transform:translateX(-50%);background:#653e26;color:white;border-radius:22px;padding:10px 16px;width:max-content;max-width:92%}</style></head><body><section class="scene scroll" id="editor" hidden>
+<form id="letterForm" class="paper" novalidate>
+  <div class="sheet">
+    <div class="heading"><h2 tabindex="-1">写一封圣诞信</h2><button type="button" class="quiet" id="closeEdit">返回</button></div>
+    <div class="pair"><label>送给<input id="to" placeholder="对方的昵称" maxlength="12" autocomplete="off" required></label><label>署名<input id="from" placeholder="你的昵称" maxlength="16" autocomplete="off" required></label></div>
+    <div class="legend between"><span>挑一份礼物</span><button class="upload" id="upload" type="button">上传图片</button></div>
+    <input type="file" id="imageFile" accept="image/*" hidden>
+    <div id="categories" aria-label="礼物分类"></div>
+    <div id="gifts" aria-label="礼物选项"></div>
+    <div class="chosenLabel"><strong id="picked" aria-live="polite"></strong><button type="button" id="enlarge">看大图</button><span class="arrows"><button type="button" id="prevItems" aria-label="往前翻">‹</button><button type="button" id="nextItems" aria-label="往后翻">›</button></span><button type="button" id="usePhoto" hidden>选回我的照片</button><button id="removeImage" type="button" hidden>移除照片</button></div>
+    <dialog id="detail"><img id="detailPic" alt=""><div class="between"><b id="detailName"></b><button type="button" class="quiet">关闭</button></div></dialog>
+    <div id="customGift" hidden><img alt="我的礼物" id="myPicture"><label>给礼物起个名字<input id="giftName" maxlength="14" placeholder="神秘礼物"></label></div>
+    <div class="legend between"><label for="msg">想说的话</label><span id="count"></span><button type="button" id="record">录语音</button></div>
+    <p id="liveTime" hidden></p><div id="templates" class="row"></div>
+    <textarea id="msg" rows="4" maxlength="160" placeholder="写下想送给对方的祝福"></textarea>
+    <div id="recordInfo" hidden><span id="recordStatus" role="status"></span><button type="button" id="removeNote">删除录音</button></div>
+    <div class="voiceTools"><button type="button" id="saveNote" hidden>保存录音</button><button type="button" id="importNote">选录音文件</button><input type="file" id="voiceFile" accept="audio/*" hidden><button type="button" id="audition" hidden>试听原声</button></div>
+    <p id="voiceHelp">最多录 60 秒，生成前仅保存在本机。</p><p id="voiceHint" hidden>生成时加密上传。拿到链接或贺卡的人可听 30 天。删除草稿录音不会撤回已发出的原声。</p>
+    <details><summary>自定义四颗星</summary>
+      <div class="legend">四颗星的名字</div><div class="row" id="starFields"></div>
+
+      <small>三个模拟现金红包分别为 20 元、50 元、100 元，不涉及转账。</small>
+    </details>
+    <div class="actions"><button type="button" class="line" id="preview">预览</button><button class="action" id="create">生成专属礼物</button></div>
+    <small>照片在本机压缩。拿到链接或贺卡的人都能看到内容，请用昵称。</small>
+  </div>
+</form>
+</section><p id="quickStatus" role="status" hidden></p><script>// The form itself is already usable while the rest of the HTML is streaming.
+// Keep the input nodes in place so typing and IME composition survive startup.
+(()=>{
+ if(location.hash)return;
+ const el=id=>document.getElementById(id),panel=el('editor'),row=el('gifts');
+ const {toys,templates,stars,sheet}={"toys":[["圣诞树小猫","圣诞小猫"],["巡航机甲蟹","机甲蟹"],["暗夜圣枪骑士","暗夜骑士"],["雪橇小兔","雪橇兔"],["金焰雄狮","金焰雄狮"],["姜饼小熊","姜饼熊"],["冰翼机械龙","冰翼龙"],["抱星小火龙","小火龙"],["赤焰疾风跑车","疾风跑车"],["初雪企鹅音乐盒","企鹅乐盒"]],"templates":[["给孩子","这一年，你又学会了好多新本领。最想夸夸你的，是遇到难题还愿意再试一次。\n不管开心还是委屈，我都愿意听。圣诞快乐，宝贝！"],["给朋友","谢谢你，连我说到一半就笑场的故事，你都会耐心听完。\n新的一年，继续一起吃好吃的，去看没看过的风景吧！"],["给家人","每次听到你说“回来吃饭”，我就觉得，天再冷也没关系。\n这个圣诞节，换我给你做一顿热腾腾的饭。"],["给恋人","今年最喜欢的时刻，是和你散步回家的那十分钟。\n想把这条路走得再慢一点，也想和你一起过好多好多次圣诞。"],["自定义","这份礼物，只想送给独一无二的你。愿你有勇气尝试新事物，也有时间慢慢来。\n新的一年，愿你做喜欢的事，见想见的人。圣诞快乐！"]],"stars":["平安","快乐","勇气","温暖"],"sheet":"data:image/jpeg;base64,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"};
+ let chosen=0,pending='',nextCategory=2;
+ const msg=el('msg'),form=el('letterForm'),status=el('quickStatus');
+ function button(id,label,fn){
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;el(id).append(b);return b
+ }
+ function mark(id,i){[...el(id).children].forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)))}
+ function pick(i){chosen=i;mark('gifts',i);el('picked').textContent=toys[i][0]}
+ function defer(id){
+  pending=id;
+  status.hidden=false;
+  status.textContent='正在准备，稍后自动打开…';
+ }
+ for(const [i,[name,label]] of toys.entries()){
+   const b=button('gifts',label,()=>{if(chosen===i)return defer('enlarge');nextCategory=2;if(pending==='enlarge')pending='';status.hidden=!pending;pick(i)});
+   b.dataset.item=54+i;b.setAttribute('aria-label',name);
+   const img=new Image(),box=document.createElement('span');box.className='tile';
+   img.alt='';img.src=sheet;img.style.left=-(i%5)*100+'%';img.style.top=i<5?'0':'-100%';
+   box.append(img);b.prepend(box)
+ }
+ pick(0);
+ ['经典','毛绒','玩具','甜点','暖冬','浪漫'].forEach((name,i)=>button('categories',name,()=>{
+   nextCategory=i;
+   status.textContent='正在打开'+name+'…';status.hidden=i===2;
+ }));
+ mark('categories',2);
+ function count(){el('count').textContent=msg.value.length+' / 160'}
+ templates.forEach(([name,t],i)=>button('templates',name,()=>{
+   if(i!==4||templates.some(a=>a[1]===msg.value)||!msg.value.trim())msg.value=t;
+   mark('templates',i);count();if(i===4)msg.focus()
+ }));
+ msg.oninput=()=>{count();mark('templates',4)};
+ el('templates').firstChild.click();
+ stars.forEach((v,i)=>{
+  const input=document.createElement('input');input.maxLength=4;input.placeholder=input.value=v;
+  input.setAttribute('aria-label','星星'+(i+1));el('starFields').append(input)
+ });
+ for(const id of ['nextItems','prevItems'])el(id).onclick=()=>row.scrollBy({left:row.clientWidth*(id==='nextItems'?1:-1)});
+ form.onsubmit=e=>{e.preventDefault();defer('create')};
+ for(const id of ['preview','closeEdit','enlarge'])el(id).onclick=()=>defer(id);
+ el('upload').onclick=()=>el('imageFile').click();
+ el('importNote').onclick=()=>el('voiceFile').click();
+ for(const id of ['imageFile','voiceFile'])el(id).onchange=()=>{if(el(id).files.length)defer(id)};
+ el('record').onclick=()=>{status.hidden=false;status.textContent='录音功能正在启动，请稍后再点录语音'};
+ document.body.classList.add('starting');panel.hidden=false;
+ window.resumeEditor=()=>{
+   const template=[...el('templates').children].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+   const scroll=row.scrollLeft,y=panel.scrollTop;
+   for(const id of ['categories','templates','gifts'])el(id).replaceChildren();
+   status.remove();
+   return ()=>{
+    document.body.classList.remove('starting');
+    mark('templates',template);count();
+    if(nextCategory!==2){selectGift(54+chosen);displayCategory(nextCategory);}
+    else {selectGift(54+chosen);row.scrollLeft=scroll}
+    panel.scrollTop=y;
+    if(pending){if(pending.endsWith('File'))el(pending).dispatchEvent(new Event('change'));else el(pending).click()}
+   }
+ }
+})();
+</script><button hidden id="retryLoad" style="position:fixed;z-index:55;top:8%;left:50%;transform:translateX(-50%);background:#165d48;border-radius:18px;color:white;padding:12px;width:max-content">网络不稳定，点这里重试</button><script>
+  function retryGame(){
+    const message=document.getElementById('retryLoad');
+    message.hidden=false;
+    message.textContent='网络不稳定，点这里重试';
+    message.onclick=()=>{
+      message.onclick=null;message.hidden=true;
+      const script=document.createElement('script');
+      script.src='make-game.js?v=1';script.onerror=retryGame;
+      document.body.append(script)
+    }
+  }
+  </script><script defer src="make-game.js?v=1" fetchpriority="low" onerror="retryGame()"></script></body></html>
