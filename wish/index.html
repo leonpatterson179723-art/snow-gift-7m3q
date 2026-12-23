@@ -125,10 +125,17 @@ details input{padding:.6em .25em;text-align:center}
 #editor .heading{padding-bottom:9px;margin-bottom:10px}
 #editor .heading h2,#share .heading h2{font-weight:650}
 #editor button#record,#speak,.coupon strong{background:#b80e24;color:white}
-#editor .voiceTools{margin-top:6px}:root{--circlet:url(data:image/webp;base64,UklGRiQDAABXRUJQVlA4IBgDAAAQDwCdASo0ADQAPrFKnEmnJKKhMfjraOAWCWwAyySAxME/tE3LfOe23G4A3lH0HelKn2TMztVSe7VCzdgR/AGTEz9bDx8Ybe2x6EYHYjAMJv4F35KXbUtBDwQi8zB332C6qJnc4BguJ+g4vfDFmxye0VAc1zfCKkmqfXVD9+ZPn4AA/vssXQe8OA6fxp6PEo2euyUJmRYOEctWt+uDtVGFJqiPtNxaThmWSvB+0Rw4HJLB//Brgm4Q2nn+egzP6bvEK3a4KPuwADP5ekFfceRNNB+Qjpj5AdpB3vs17N6ITUlPQltzzpkbEAEIpGHICr4baYOqmJEWE/+k6mXatS5CqFj9qUN497mrHf3uRg3OH8Iw0+e697egUDvMKfDX5MPL2sSjaJ637a3PJPks6sDFZHZfKFZ1e95iEu/oH7+rtIXtf7Qf0CkCa1g4yFsPw5X7QoFnGBMar54+sFI0VTb75BWqzeeyaCnUsmkKbJGWe77IjUOhnqXeM5w2Sq50y+XHvv7ZyLvS2tsov+QpVusFYesJRGB+QxGci46YVI/Cj52MxU8x+4vfsqkG7QeDdXTWfFHrCReqVQpgBfod6208qGCMnssI0ZtVozHhlQ6/pHt4HRE7nRREhTMdY9vAPowKzg3AfRmd6VJrZaqUYTvQbzdGRAqBFljarxAYm7EFgcOvx8QKOaIQZ1gMAMUuCQz1EGc4K9jk4pWnmsdsDSNNAxNWe/3HQVoYjxAJrdea68PtjJuXs2tOAPmupqUTcrhMzRB0PlLIMGvgN4rPFRtRZ3n9Cr5mIBrZ0QhhoGVbMGgEHHLngaXylCRUcbovkKipG6nfz2Xyu8ODN88okZ7wuj3Y9E/ZrYMPzI1I7JPNy+k0Z8tE/DJLlnfLva6YKLpEPFSWTJ4EZ+BIT6iwzzWGX2UZVFglByuzYObYNDePiB8tLwrv5Oj95D7u+Whxl/pZXdz1uStaWit/LPJtISOyvSYYLSxN14/5Ruq+RgofsjaGv4DY0mlij19ixeI+ztRagFVYFxS6EEt4q8I3fhUCiELSQQAAAAA=)}#editor{z-index:5}#editor,#editor .paper{animation:none}.starting :is(#music,#shareHome,#home){visibility:hidden}#quickStatus{position:fixed;z-index:18;bottom:12%;left:50%;transform:translateX(-50%);background:#653e26;color:white;border-radius:22px;padding:10px 16px;width:max-content;max-width:92%}</style></head><body><section class="scene scroll" id="editor" hidden>
+#editor .voiceTools{margin-top:6px}
+#editor #music,#share #music{position:static;display:grid;place-items:center;flex:none;margin:0 6px 0 auto;width:36px;height:36px;color:#176152;background:#eaf4ef;box-shadow:none;border:0;border-radius:50%;padding:0}
+#editor #music svg,#share #music svg{width:19px;height:19px}
+#editor #music[aria-pressed=true] #slash{display:none}
+#editor #music[aria-pressed=false],#share #music[aria-pressed=false]{color:#756350;background:#f6f2ed}
+@media(max-width:380px){#editor .heading h2,#share .heading h2{font-size:clamp(15px,4.8vw,18px)}#editor .heading .quiet,#share .heading .quiet{padding:8px;flex:none}}:root{--circlet:url(data:image/webp;base64,UklGRiQDAABXRUJQVlA4IBgDAAAQDwCdASo0ADQAPrFKnEmnJKKhMfjraOAWCWwAyySAxME/tE3LfOe23G4A3lH0HelKn2TMztVSe7VCzdgR/AGTEz9bDx8Ybe2x6EYHYjAMJv4F35KXbUtBDwQi8zB332C6qJnc4BguJ+g4vfDFmxye0VAc1zfCKkmqfXVD9+ZPn4AA/vssXQe8OA6fxp6PEo2euyUJmRYOEctWt+uDtVGFJqiPtNxaThmWSvB+0Rw4HJLB//Brgm4Q2nn+egzP6bvEK3a4KPuwADP5ekFfceRNNB+Qjpj5AdpB3vs17N6ITUlPQltzzpkbEAEIpGHICr4baYOqmJEWE/+k6mXatS5CqFj9qUN497mrHf3uRg3OH8Iw0+e697egUDvMKfDX5MPL2sSjaJ637a3PJPks6sDFZHZfKFZ1e95iEu/oH7+rtIXtf7Qf0CkCa1g4yFsPw5X7QoFnGBMar54+sFI0VTb75BWqzeeyaCnUsmkKbJGWe77IjUOhnqXeM5w2Sq50y+XHvv7ZyLvS2tsov+QpVusFYesJRGB+QxGci46YVI/Cj52MxU8x+4vfsqkG7QeDdXTWfFHrCReqVQpgBfod6208qGCMnssI0ZtVozHhlQ6/pHt4HRE7nRREhTMdY9vAPowKzg3AfRmd6VJrZaqUYTvQbzdGRAqBFljarxAYm7EFgcOvx8QKOaIQZ1gMAMUuCQz1EGc4K9jk4pWnmsdsDSNNAxNWe/3HQVoYjxAJrdea68PtjJuXs2tOAPmupqUTcrhMzRB0PlLIMGvgN4rPFRtRZ3n9Cr5mIBrZ0QhhoGVbMGgEHHLngaXylCRUcbovkKipG6nfz2Xyu8ODN88okZ7wuj3Y9E/ZrYMPzI1I7JPNy+k0Z8tE/DJLlnfLva6YKLpEPFSWTJ4EZ+BIT6iwzzWGX2UZVFglByuzYObYNDePiB8tLwrv5Oj95D7u+Whxl/pZXdz1uStaWit/LPJtISOyvSYYLSxN14/5Ruq+RgofsjaGv4DY0mlij19ixeI+ztRagFVYFxS6EEt4q8I3fhUCiELSQQAAAAA=)}#editor{z-index:5}#editor,#editor .paper{animation:none}.starting :is(#shareHome,#home){visibility:hidden}#quickStatus{position:fixed;z-index:18;bottom:12%;left:50%;transform:translateX(-50%);background:#653e26;color:white;border-radius:22px;padding:10px 16px;width:max-content;max-width:92%}</style></head><body><section class="scene scroll" id="editor" hidden>
 <form id="letterForm" class="paper" novalidate>
   <div class="sheet">
-    <div class="heading"><h2 tabindex="-1">写一封圣诞信</h2><button type="button" class="quiet" id="closeEdit">返回</button></div>
+    <div class="heading"><h2 tabindex="-1">写一封圣诞信</h2><button type="button" id="music" aria-label="关闭音乐" aria-pressed="true">
+<svg viewBox="0 0 32 32" fill="currentColor"><path d="M12 7L27 4V22L24 23V11L15 13V25L12 26Z"/><ellipse cx="9.7" cy="25" rx="5.3" ry="4" transform="rotate(-20 10 25)"/><ellipse cx="21.8" cy="22" rx="5.3" ry="4" transform="rotate(-20 22 22)"/><path id="slash" d="M5 4L28 28" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"/></svg>
+</button><button type="button" class="quiet" id="closeEdit">返回</button></div>
     <div class="pair"><label>送给<input id="to" placeholder="对方的昵称" maxlength="12" autocomplete="off" required></label><label>署名<input id="from" placeholder="你的昵称" maxlength="16" autocomplete="off" required></label></div>
     <div class="legend between"><span>挑一份礼物</span><button class="upload" id="upload" type="button">上传图片</button></div>
     <input type="file" id="imageFile" accept="image/*" hidden>
@@ -152,7 +159,77 @@ details input{padding:.6em .25em;text-align:center}
     <small>照片在本机压缩。拿到链接或贺卡的人都能看到内容，请用昵称。</small>
   </div>
 </form>
-</section><p id="quickStatus" role="status" hidden></p><script>// The form itself is already usable while the rest of the HTML is streaming.
+</section><p id="quickStatus" role="status" hidden></p><script>// One music box for the early editor, the game and the share screen.
+const postMusic=(()=>{
+ const button=document.getElementById('music');
+ let ctx,master,timer,beat=0,enabled=true,paused=false,started=false;
+ const melody=[76,0,76,0,76,0,0,0,76,0,76,0,76,0,0,0,76,0,79,0,72,0,74,0,76,0,0,0,0,0,0,0,77,0,77,0,77,0,77,0,77,0,76,0,76,0,76,76,76,0,74,0,74,0,76,0,74,0,0,0,79,0,0,0];
+function ring(midi,delay=0,volume=.1) {
+  if(!ctx||!enabled)return;
+  const at=ctx.currentTime+delay;
+  for(const harmonic of [1,2,3.01]){
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.frequency.value=440*Math.pow(2,(midi-69)/12)*harmonic;
+    gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume/(harmonic**2),at+.015);
+    gain.gain.exponentialRampToValueAtTime(.0001,at+1.5/harmonic);
+    osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+1.6);
+  }
+}
+
+ function allowed(){return started&&enabled&&!paused&&!document.hidden}
+ function tick(){
+  if(!allowed()||ctx.state!=='running'||postMusic.busy())return;
+  if(melody[beat])ring(melody[beat],0,.037);
+  if(beat%8===0)ring([48,55,48,55,53,48,50,55][beat/8],0,.025);
+  beat=(beat+1)%melody.length;
+ }
+ function hush(){
+  clearInterval(timer);timer=null;
+  if(master)master.gain.value=0;
+ }
+ function sync(){
+  if(!allowed())return hush();
+  try{
+   if(!ctx){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain();master.connect(ctx.destination);
+   }
+   master.gain.value=1;
+   if(ctx.state!=='running')ctx.resume().catch(()=>{});
+   if(!timer)timer=setInterval(tick,182);
+  }catch{}
+ }
+ // Some mobile browsers keep audio suspended until a trusted gesture.
+ function unlock(e){
+  if(allowed()&&ctx?.state!=='running'&&!button.contains(e.target))sync()
+ }
+ for(const name of ['touchend','pointerup','keydown','click'])document.addEventListener(name,unlock,true);
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('pagehide',hush);
+ window.addEventListener('pageshow',sync);
+ button.onclick=()=>{
+  enabled=!enabled;
+  button.setAttribute('aria-pressed',String(enabled));
+  button.setAttribute('aria-label',enabled?'关闭音乐':'开启音乐');
+  sync();
+ };
+ return {
+  busy:()=>false,
+  show(id){
+   const next=document.getElementById(id==='editor'?'closeEdit':id==='share'?'editAgain':'');
+   if(next){if(button.nextElementSibling!==next)next.before(button)}
+   else if(button.parentNode!==document.body)document.body.append(button);
+   started=true;sync()
+  },
+  pause(value){if(paused!==value){paused=value;sync()}},
+  chime(notes){
+   if(!allowed())return;
+   sync();
+   if(ctx?.state==='running')notes.forEach((note,i)=>ring(note,i*.115,.085))
+  }
+ };
+})();
+// The form itself is already usable while the rest of the HTML is streaming.
 // Keep the input nodes in place so typing and IME composition survive startup.
 (()=>{
  if(location.hash||new URLSearchParams(location.search).get('make')!=='1')return;
@@ -201,7 +278,7 @@ details input{padding:.6em .25em;text-align:center}
  el('importNote').onclick=()=>el('voiceFile').click();
  for(const id of ['imageFile','voiceFile'])el(id).onchange=()=>{if(el(id).files.length)defer(id)};
  el('record').onclick=()=>{status.hidden=false;status.textContent='录音功能正在启动，请稍后再点录语音'};
- document.body.classList.add('starting');panel.hidden=false;
+ document.body.classList.add('starting');panel.hidden=false;postMusic.show('editor');
  window.resumeEditor=()=>{
    const template=[...el('templates').children].findIndex(b=>b.getAttribute('aria-pressed')==='true');
    const scroll=row.scrollLeft,y=panel.scrollTop;
@@ -657,6 +734,11 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
 @media(max-width:360px),(max-height:300px){
   #wish #stars.four span{font-size:14px;padding-inline:.3em;white-space:normal;overflow-wrap:anywhere}
 }
+#editor #music,#share #music{position:static;display:grid;place-items:center;flex:none;margin:0 6px 0 auto;width:36px;height:36px;color:#176152;background:#eaf4ef;box-shadow:none;border:0;border-radius:50%;padding:0}
+#editor #music svg,#share #music svg{width:19px;height:19px}
+#editor #music[aria-pressed=true] #slash{display:none}
+#editor #music[aria-pressed=false],#share #music[aria-pressed=false]{color:#756350;background:#f6f2ed}
+@media(max-width:380px){#editor .heading h2,#share .heading h2{font-size:clamp(15px,4.8vw,18px)}#editor .heading .quiet,#share .heading .quiet{padding:8px;flex:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -691,9 +773,7 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
 <div class="world" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="garland" aria-hidden="true"></div>
-<button id="music" aria-label="开启音乐" aria-pressed="false">
-<svg viewBox="0 0 32 32" fill="currentColor"><path d="M12 7L27 4V22L24 23V11L15 13V25L12 26Z"/><ellipse cx="9.7" cy="25" rx="5.3" ry="4" transform="rotate(-20 10 25)"/><ellipse cx="21.8" cy="22" rx="5.3" ry="4" transform="rotate(-20 22 22)"/><path id="slash" d="M5 4L28 28" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"/></svg>
-</button>
+
 <button id="shareHome" aria-label="分享链接"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M8 10l8-5M8 14l8 5"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/></svg></button><main><section id="home" class="scene">
   <header class="intro">
     <h1>圣诞礼物邮局</h1>
@@ -3253,7 +3333,7 @@ let runID=0;
 function stop(){
  runID++;
  if(!narrator.paused)narrator.pause();
- speaking=false;update();voiceLabel()
+ speaking=false;postMusic.pause(!!recSession);update();voiceLabel()
 }
 narrator.onended=()=>{if(narrator.ended)stop()};
 $('audition').onclick=$('speak').onclick=()=>{
@@ -3269,6 +3349,7 @@ let myNote=null,recSession=null,sendingNote=false;
 const closeMic=s=>s?.getTracks().forEach(t=>t.stop());
 const formatTime=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 function recordingUI(msg=''){
+ postMusic.pause(!!recSession||speaking);
  const c=recSession;
  $('record').textContent=c?(c.live?'停止录音':c.finishing?'处理中…':'取消等待'):myNote?'重录':'录语音';
  $('record').disabled=!!c?.finishing||sendingNote;
@@ -3419,7 +3500,7 @@ function voiceLabel(){
 }
 function playOriginal(note){
  if(!note.src){loadNote(note);voiceLabel();return}
- narrator.src=note.src;speaking=true;
+ narrator.src=note.src;speaking=true;postMusic.pause(true);
  $('audition').textContent='停止试听';$('speak').textContent='停止播放';
  const here=++runID;
  narrator.play().catch(()=>{if(speaking&&here===runID&&narrator.paused){stop();notice('语音未播放，请再点一次')}})
@@ -3430,10 +3511,12 @@ function show(id){
  document.body.classList.toggle('soft',!['home','present'].includes(id));
  back.hidden=source==='link'||['home','editor','share'].includes(id)&&!(id==='home'&&['edit','share'].includes(source));
  back.textContent=source==='share'?'返回分享':source==='edit'?'返回编辑':'回首页';
- $('music').hidden=['editor','share'].includes(id);
+ postMusic.show(id);
  if(!resume)$(id).querySelector('h2')?.focus({preventScroll:true});
 }
 function after(ms,cb){const e=epoch;setTimeout(()=>{if(e===epoch)cb()},reduce?20:ms)}
+postMusic.busy=()=>busy;
+const chime=postMusic.chime;
 // A drooping wire with individual lights and suspended ornaments.
 function garland(w,h) {
   const small = w < h, u = Math.min(h/820,w/(small?590:1200)), middle = w/2;
@@ -3517,45 +3600,6 @@ function draw(t) {
 addEventListener('resize',resize);
 resize();if(!reduce) requestAnimationFrame(draw);
 
-// A small music box, started by the first user gesture.
-let ctx,master,enabled=false,beat=0,timer;
-const melody=[76,0,76,0,76,0,0,0,76,0,76,0,76,0,0,0,76,0,79,0,72,0,74,0,76,0,0,0,0,0,0,0,77,0,77,0,77,0,77,0,77,0,76,0,76,0,76,76,76,0,74,0,74,0,76,0,74,0,0,0,79,0,0,0];
-function ring(midi,delay=0,volume=.1) {
-  if(!ctx||!enabled)return;
-  const at=ctx.currentTime+delay;
-  for(const harmonic of [1,2,3.01]){
-    const osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.frequency.value=440*Math.pow(2,(midi-69)/12)*harmonic;
-    gain.gain.setValueAtTime(0,at);gain.gain.linearRampToValueAtTime(volume/(harmonic**2),at+.015);
-    gain.gain.exponentialRampToValueAtTime(.0001,at+1.5/harmonic);
-    osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+1.6);
-  }
-}
-function music() {
-  if(!enabled)return;
-  try {
-    if(!ctx){
-      ctx=new (window.AudioContext||window.webkitAudioContext)();
-      master=ctx.createGain();master.connect(ctx.destination);
-    }
-    if(ctx.state==='suspended')ctx.resume();
-    master.gain.value=1;
-    if(!timer)timer=setInterval(()=>{
-      if(speaking||document.hidden||busy)return;
-      if(melody[beat])ring(melody[beat],0,.037);
-      if(beat%8===0)ring([48,55,48,55,53,48,50,55][beat/8],0,.025);
-      beat=(beat+1)%melody.length;
-    },182);
-  }catch{}
-}
-function chime(notes){music();notes.forEach((note,i)=>ring(note,i*.115,.085))}
-$('music').onclick=()=>{
-  enabled=!enabled;
-  $('music').setAttribute('aria-pressed',String(enabled));
-  $('music').setAttribute('aria-label',enabled?'关闭音乐':'开启音乐');
-  if(enabled)music();
-  else {clearInterval(timer);timer=null;if(master)master.gain.value=0}
-};
 
 function button(parent,label,handler){
  const el=document.createElement('button');el.type='button';el.textContent=label;el.onclick=handler;parent.append(el);return el;
