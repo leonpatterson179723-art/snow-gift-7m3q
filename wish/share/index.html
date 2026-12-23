@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" translate="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffdfa"><meta name="referrer" content="no-referrer">
+<title>北极圣诞邮局 · 分享圣诞礼物</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#533827;background:#fffcf7;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}main{width:min(100%,570px);margin:auto;padding:20px 16px max(36px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px 0 19px}header img{width:48px}h1,h2,p{margin:0}h1{font:700 24px/1.4 'Songti SC',serif;letter-spacing:.08em;color:#86552e}nav{display:flex;gap:4px;border-radius:30px;padding:4px;background:#f3ebdf;margin-bottom:18px}a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}nav a{padding:10px 0;border-radius:25px;flex:1;text-align:center;font-weight:600;font-size:15px;white-space:nowrap}nav a[aria-current]{background:white;color:#ac1428;box-shadow:0 1px 6px #78380019}section{padding:18px;background:white;border:1px solid #efe4d4;border-radius:22px;box-shadow:0 9px 28px #7c420009;margin-bottom:16px}h2{font-size:20px;line-height:1.45}p{font-size:14px;color:#816754;margin:6px 0 14px}img,video{display:block;max-width:100%;margin:auto}video{height:min(42vh,420px);aspect-ratio:9/16;border-radius:14px;border:1px solid #f4ece3;background:white}.row{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}.btn{flex:1 0 auto;text-align:center;font-size:15px;line-height:1.4;padding:12px 11px;min-height:44px;background:#f7f1e7;border-radius:30px;font-weight:600;color:#704923}.primary{color:white;background:#b41127}.row+.row{margin-top:9px}.pics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}.pics img,.wx{border:1px solid #efe8df;border-radius:13px}.pics a:first-child{grid-column:span 2}.pics a{position:relative}.pics span{position:absolute;top:8px;left:8px;border-radius:30px;background:#fff6eb;color:#8a4e21;padding:1px 8px;font-size:13px}.wx{max-height:46vh}article{white-space:pre-line;font-size:15px;user-select:text;margin:10px 0;overflow-wrap:anywhere}.big{font-size:16px;margin-top:10px}.mini{margin:15px 2px 0;font-size:13px;text-align:center}aside{position:fixed;bottom:8vh;left:50%;transform:translateX(-50%);background:#402510ed;color:white;max-width:88vw;width:max-content;border-radius:16px;padding:12px 20px;font-size:14px;text-align:center;pointer-events:none}aside:empty{display:none}footer{text-align:center;color:#90613b;font-weight:600}footer a{padding:12px;display:inline-block}.hint{background:#f9f5ef;color:#694c33;padding:12px 16px;border-radius:12px;margin:12px 0 0}details{margin-top:12px}summary{cursor:pointer;color:#86623d}#caption{margin-bottom:15px}
+</style></head><body>
+<main>
+<header><img src="wreath.webp" alt=""><h1>北极圣诞邮局</h1></header>
+<nav aria-label="分享方式"><a href="#wechat">微信</a><a href="#douyin">抖音</a><a href="#red">小红书</a><a href="#youyou">佑佑卡片</a></nav>
+<div id="view"></div>
+<footer><a id="play" href="../?v=arc54">打开北极圣诞邮局 ›</a></footer>
+</main><aside role="status"></aside>
+<script>
+const $=s=>document.querySelector(s),game=$('#play').href,card=new URL('../youyou.html',location.href).href;
+const texts={
+ wechat:'圣诞老人把四个拥抱藏在了星星里 🎄\n拆一份礼物，也可以给你惦记的人写一封信。\n'+game,
+ douyin:'如果今年的圣诞礼物里，藏着你最想听的一句话呢？🎁\n我把祝福做成了一个可以亲手拆开的小游戏。点亮四颗星，还有一张永远不会过期的抱抱券。\n结尾红包是游戏彩蛋，金额仅供模拟，不可提现。\n#圣诞礼物 #北极圣诞邮局 #互动小游戏',
+ red:'我把圣诞祝福做成了能拆的小游戏🎄\n\n最喜欢把四颗星星点成爱心的那一刻。四颗集齐，能收到一张随时有效、次数不限的抱抱券。\n\n我把制作过程放进了图里，想做一份的话，可以这样选👇\n🎁 从 54 份礼物里挑一件，或者上传你们拍的照片。\n💌 写一句只有你们懂的话，也能录下自己的声音。\n⭐ 把四颗星换成重要的名字，留给对方亲手点亮。\n\n最后还有三个模拟红包，金额是游戏彩蛋，不可提现。\n你的四颗星想写谁的名字？\n\n#自制圣诞礼物 #圣诞仪式感 #北极圣诞邮局 #礼物灵感',
+ youyou:'今年圣诞老人的雪橇有点重，因为给佑佑多装了四个拥抱。🎄\n爷爷、奶奶、爸爸、妈妈，一颗星里藏着一个。你会先点亮哪一颗？\n结尾是模拟红包，不涉及真实转账。\n#佑佑的圣诞礼物 #亲子时光 #北极圣诞邮局'
+};
+const button=(content,action,main=false)=>'<button class="btn '+(main?'primary':'')+'" data-do="'+action+'">'+content+'</button>';
+const href=(content,url,main=false,save=false)=>'<a class="btn '+(main?'primary':'')+'" href="'+url+'" '+(save?'download':'')+'>'+content+'</a>';
+const row=(...contents)=>'<div class="row">'+contents.join('')+'</div>';
+let tab,timer;
+function toast(s){clearTimeout(timer);$('aside').textContent=s;timer=setTimeout(()=>$('aside').textContent='',2900)}
+function show(){
+ tab=['wechat','douyin','red','youyou'].includes(location.hash.slice(1))?location.hash.slice(1):'wechat';
+ for(const link of document.querySelectorAll('nav a')){if(link.hash==='#'+tab)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
+ document.title='北极圣诞邮局 · '+$('nav [aria-current]').textContent;
+ const yy=tab==='youyou',thumb=yy?'youyou.jpg':'cover.jpg',film=yy?'youyou.mp4':'game.mp4';
+ let content='';
+ if(tab==='wechat'){
+ content='<h2>把邮局发给微信好友</h2><p>复制链接发到聊天框，好友点开就能拆礼物或写信。</p>'+row(button('复制游戏链接','game',true),href('先试玩',game))+'<p class="big">也可以长按保存海报，发给好友或朋友圈。</p><a href="wechat.jpg"><img class="wx" alt="长按识别北极圣诞邮局二维码" src="wechat.jpg"></a>'+row(href('保存海报','wechat.jpg',false,true));
+ }else if(tab==='red'){
+ content='<h2>小红书 · 五张图文</h2><p>按顺序保存图片，发布时选择图文。点图片可以看原图。</p>'+button('分享五张图片','pics',true)+'<div class="pics">'+[1,2,3,4,5].map(i=>'<a href="red'+i+'.jpg"><span>0'+i+'</span><img src="red'+i+'.jpg" alt="图文第'+i+'张"></a>').join('')+'</div>'+row(href('也可以用竖屏视频','game.mp4',false,true));
+ }else{
+ content=(yy?'<h2>佑佑的圣诞礼物</h2><p>这张网页卡可以亲手拆礼盒，首页和结尾都能进入北极圣诞邮局。</p>'+row(href('打开互动卡',card,true),button('复制卡片链接','card'))+'<p class="big">下面是玩法实录，视频里不能点击。</p>':'<h2>抖音 · 圣诞邮局玩法</h2><p>竖屏实录，约 39 秒。保存视频和封面后，从抖音相册选择发布。</p>')+
+ '<video controls playsinline preload="none" poster="'+thumb+'" src="'+film+'"></video>'+row(href('保存视频',film,true,true),href('打开封面',thumb),button('分享视频','film'))+'<p class="mini">如果无法直接保存，可用手机浏览器打开。</p>';
+ }
+ $('#view').innerHTML='<section>'+content+'</section><section><h2>'+(tab==='wechat'?'微信配文':'发布配文')+'</h2><article id="caption"></article>'+row(button('复制配文','text',true),tab==='wechat'?'':button('复制邮局链接','game'))+'<div id="fallback"></div></section>';
+ $('#caption').textContent=texts[tab];window.scrollTo(0,0)
+}
+function manual(t){const el=document.createElement('article');el.className='hint';el.textContent=t;$('#fallback').replaceChildren(el);el.scrollIntoView({block:'center'});const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast('长按选中的内容复制')}
+$('#view').onclick=async e=>{
+ const action=e.target.dataset.do;if(!action)return;
+ const copy={game,card,text:texts[tab]}[action];
+ if(copy){
+ try{await navigator.clipboard.writeText(copy);toast(action==='text'?'配文已复制':'链接已复制')}catch{manual(copy)}return
+ }
+ const pics=action==='pics';
+ if(!navigator.canShare||!navigator.share)return toast(pics?'请依次打开图片，长按保存':'请先保存视频，再从相册发布');
+ const list=pics?[1,2,3,4,5].map(n=>'red'+n+'.jpg'):[tab==='youyou'?'youyou.mp4':'game.mp4'];
+ const btn=e.target,original=btn.textContent;btn.disabled=true;btn.textContent='准备中…';
+ try{
+ const files=await Promise.all(list.map(async file=>{const res=await fetch(file);if(!res.ok)throw Error();const blob=await res.blob();return new File([blob],file,{type:blob.type})}));
+ if(!navigator.canShare({files}))throw Error();
+ await navigator.share({files});
+ }catch(e){if(e.name!=='AbortError')toast(pics?'请依次长按图片保存':'可先保存视频，再从相册发布')}
+ finally{btn.disabled=false;btn.textContent=original}
+};
+window.addEventListener('hashchange',show);show();
+</script></body></html>
