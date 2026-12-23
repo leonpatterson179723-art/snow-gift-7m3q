@@ -559,8 +559,8 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
     <div id="narration">
       <div id="speakerPick" role="group" aria-label="送礼人的声音">
         <span>祝福配音</span>
-        <button type="button" aria-pressed="true">甜美女声</button>
-        <button type="button" aria-pressed="false">年轻男声</button>
+        <button type="button" aria-pressed="true">温柔女声</button>
+        <button type="button" aria-pressed="false">播音男声</button>
       </div>
       <div id="editorDevice" hidden></div>
     </div>
@@ -754,13 +754,22 @@ const voiceKey=v=>v.voiceURI||v.name;
 function typeOfVoice(v){
  const name=v.name+' '+v.voiceURI;
  if(/^(Flo|Sandy|Shelley|Grandma)\b|female|女声|晓晓|晓伊|晓艺|晓涵|晓梦|晓辰|晓颜|婷婷|美嘉|慧慧|瑶瑶|xiao(xiao|yi|han|meng|chen|yan)|ting.?ting|mei.?jia|huihui|yaoyao/i.test(name))return 'f';
- if(/^(Eddy|Reed|Rocko|Grandpa)\b|\bmale\b|男声|云希|云健|云扬|云枫|云泽|康康|李穆|李牧|彬彬|yun(xi|jian|yang|feng|ze)|kang.?kang|li.?mu|bin.?bin/i.test(name))return 'm';
+ if(/^(Eddy|Reed|Rocko|Grandpa)\b|\bmale\b|男声|云希|云健|云扬|云枫|云泽|云野|云皓|康康|李穆|李牧|彬彬|yun(xi|jian|yang|feng|ze|ye|hao)|kang.?kang|li.?mu|bin.?bin/i.test(name))return 'm';
  return '';
 }
 function optionsFor(male){
  const key=male?'m':'f';
  const list=(speech?.getVoices?.()||[]).filter(v=>/^(zh[-_]CN|zh[-_]Hans(?:[-_]CN)?|cmn(?:[-_]Hans)?(?:[-_]CN)?)$/i.test(v.lang)&&(!typeOfVoice(v)||typeOfVoice(v)===key));
- const score=v=>(typeOfVoice(v)===key?10:0)+(/yunxi|云希|xiaoxiao|晓晓/i.test(v.name)?6:0)+(/^(Eddy|Reed)\b|li.?mu|李穆|李牧|ting.?ting|婷婷/i.test(v.name)?4:0)+(/grandpa|grandma/i.test(v.name)?-5:0)+(v.localService?1:0);
+ // Prefer a clear Mandarin news voice, with the user's explicit choice taking priority.
+ const score=v=>{
+   const name=v.name+' '+v.voiceURI;
+   const fit=male?(/yun.?yang|云扬|新闻|播音|newscast/i.test(name)?16:
+     /yun.?jian|云健|云皓|yunhao/i.test(name)?12:
+     /yunxi|云希|^Reed\b|li.?mu|李穆|李牧/i.test(name)?8:
+     /^(Eddy|Rocko)\b|kang.?kang|康康/i.test(name)?5:0):
+     (/xiaoxiao|晓晓/i.test(name)?6:/ting.?ting|婷婷/i.test(name)?4:0);
+   return (typeOfVoice(v)===key?30:0)+fit+(v.localService?1:0)-(/grandpa|grandma/i.test(name)?5:0)
+ };
  list.sort((a,b)=>score(b)-score(a));
  const chosen=list.find(v=>voiceKey(v)===preferred.get(key))||list.find(v=>typeOfVoice(v)===key);
  return {key,list,chosen}
@@ -773,7 +782,7 @@ function devicePanel(edit){
  if(box.hidden)return;
  const {key,list,chosen}=optionsFor(male);
  const who=male?'男声':'女声';
- const label=chosen?'普通话'+who+'由收听设备提供。':list.length?'系统未标注部分音色，请选一个普通话'+who+'试听。':'未找到普通话'+who+'，请在系统中添加语音或换浏览器。';
+ const label=chosen?(male?'优先选用播音风格，实际男声由收听设备提供。':'改写后使用设备女声。想保留自己的声音，可以录语音。'):list.length?'系统未标注部分音色，请选一个普通话'+who+'试听。':'未找到普通话'+who+'，请在系统中添加语音或换浏览器。';
  const signature=JSON.stringify([key,label,list.map(voiceKey),chosen?.name]);
  if(box.dataset.signature===signature)return;
  box.dataset.signature=signature;box.textContent=label;
@@ -782,7 +791,7 @@ function devicePanel(edit){
    if(!chosen)menu.add(new Option('选择本机声音',''));
    list.forEach((v,i)=>{
      const name=v.name.replace(/^Microsoft /i,'').replace(/ Online.*$| - Chinese.*$| \(中文.*$/i,'');
-     const label=({yunxi:'云希',yunjian:'云健',yunyang:'云扬',xiaoxiao:'晓晓',xiaoyi:'晓伊','ting-ting':'婷婷','li-mu':'李穆',kangkang:'康康'})[name.toLowerCase()]||name;
+     const label=({yunxi:'云希',yunjian:'云健',yunyang:'云扬',yunhao:'云皓',yunze:'云泽',xiaoxiao:'晓晓',xiaoyi:'晓伊','ting-ting':'婷婷','li-mu':'李穆',kangkang:'康康'})[name.toLowerCase()]||name;
      menu.add(new Option(label,String(i),false,v===chosen))
    });
    menu.onchange=()=>{
@@ -813,7 +822,7 @@ function prepareLetter(text=current[2]){
  const idx=(edit?draftMale:current.male)?-1:texts.indexOf(tidy(text));
  if(idx!==track){
    track=idx;
-   if(idx>=0)narrator.src=soundURL(idx===0?'solo-note0.mp3':'smile-note'+idx+'.mp3');
+   if(idx>=0)narrator.src=soundURL('home-note'+idx+'.mp3');
    else narrator.removeAttribute('src')
  }
  $('speak').hidden=false;
@@ -822,7 +831,7 @@ function prepareCash(){
  if(!ctx||current.voice||deviceMode(current.male,current[2]))return;
  for(const value of cash){
   if(coinClips.has(value))continue;
-  const promise=fetch(soundURL('smile-coin'+value+'.mp3')).then(r=>r.arrayBuffer())
+  const promise=fetch(soundURL('home-coin'+value+'.mp3')).then(r=>r.arrayBuffer())
    .then(bytes=>new Promise((ok,fail)=>ctx.decodeAudioData(bytes,ok,fail)))
    .catch(()=>{coinClips.delete(value);return null});
   coinClips.set(value,promise)
@@ -830,7 +839,7 @@ function prepareCash(){
 }
 async function announce(value){
  if(!enabled||current.voice)return;
- if(deviceMode(current.male,current[2]))return deviceReading({20:'叮咚，二十元！',50:'哇，五十元耶！',100:'一百元，太棒啦！'}[value]);
+ if(deviceMode(current.male,current[2]))return deviceReading({20:'恭喜你，二十元！',50:'好消息，五十元！',100:'恭喜你，一百元！太棒了！'}[value]);
  if(!ctx)return;
  const here=epoch;prepareCash();const audio=await coinClips.get(value);
  if(!audio||!enabled||here!==epoch||document.hidden)return;
@@ -846,7 +855,9 @@ function deviceReading(award){
  if(!edit)pinned.set(current,voice);
  const text=award||(edit?$('msg').value:current[2]);
  const u=new SpeechSynthesisUtterance(text);
- speaking=true;readNow=u;u.voice=voice;u.lang=voice.lang;u.rate=.96;u.pitch=male?1.01:1.04;
+ speaking=true;readNow=u;u.voice=voice;u.lang=voice.lang;// One utterance per letter. Lift the delivery for a prize without changing speakers.
+ u.rate=male?(award?1.04:.98):.96;
+ u.pitch=male?(award?1.10:1.04):1.04;
  u.onend=()=>{if(u===readNow){readNow=null;stop()}};
  u.onerror=()=>{if(u===readNow){readNow=null;stop();if(!award)notice('当前语音不可用，请检查设备的语音设置')}};
  try{speech.speak(u)}catch{u.onerror()}
@@ -1167,7 +1178,7 @@ function button(parent,label,handler){
 }
 function select(parent,i){Array.from($(parent).children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
 function update(){
- $('audition').textContent=myNote?'试听原声':draftMale?'试听男声':'试听女声';
+ $('audition').textContent=myNote?'试听原声':draftMale?'试听男声':deviceMode(false,$('msg').value)?'试听设备女声':'试听女声';
  $('narration').hidden=!!myNote||!!recSession;
  devicePanel(true);
  $('count').textContent=$('msg').value.length+' / 160' }
@@ -1312,7 +1323,7 @@ async function share(v){
  shared=v;
  const photo=v[3]===-1;
  const suffix=v.voice?'~'+v.voice.ticket:'';
- const root="https://leonpatterson179723-art.github.io/snow-gift-7m3q/wish/?v=solo54"+'#s='+(v.male?'m.':'')+toCode(photo?v.slice(0,7):v);
+ const root="https://leonpatterson179723-art.github.io/snow-gift-7m3q/wish/?v=home54"+'#s='+(v.male?'m.':'')+toCode(photo?v.slice(0,7):v);
  url=root+(photo?'.'+v[7]:'')+suffix;
  let scanLink=root;
  if(photo){
