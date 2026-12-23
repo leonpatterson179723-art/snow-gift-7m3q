@@ -425,6 +425,27 @@ h1,h2,#home h1{font-weight:700;letter-spacing:.025em;-webkit-text-stroke:0;filte
 @media(max-height:460px){#home{padding-top:1vh;gap:1.4vh}#home h1.brand{font-size:8vh}#home .sub{font-size:3.5vh}#home .action{font-size:4vh;height:2.6em}#home #try{font-size:3.6vh}#parcel{width:63vh}#home .intro{gap:.3vh}#shareHome{right:60px}}
 @media(prefers-reduced-motion:reduce){#home.opening #parcel .base,#home.opening #parcel .group{animation:none}}
 #editor .voiceTools{margin-top:6px}
+
+/* The four buttons follow one gold arc. Keep the labels upright when the stars float. */
+#wish #stars.four{
+  position:relative;display:flex;align-items:flex-start;justify-content:space-between;
+  width:min(94vw,116 * var(--h),840px);gap:0;flex:none;
+  margin:min(7 * var(--h),12vw,78px) 0 min(2vh,24px)
+}
+#wish #stars.four::before{
+  content:"";position:absolute;inset:0 0 auto;aspect-ratio:1000/360;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 360'%3E%3Cpath d='M120 320Q500 -167 880 320' fill='none' stroke='%23e5bb65' stroke-opacity='.8' stroke-width='3'/%3E%3Cg fill='%23dfa637' stroke='white' stroke-width='4'%3E%3Cpath d='M500 49Q503 74 523 76Q503 79 500 104Q497 79 477 76Q497 74 500 49Z'/%3E%3Ccircle cx='230' cy='199.5' r='10'/%3E%3Ccircle cx='770' cy='199.5' r='10'/%3E%3C/g%3E%3C/svg%3E") center top/100% auto no-repeat
+}
+#wish #stars.four button:nth-child(n){
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:.5em;
+  width:24%;margin:0;transform:none;font-size:clamp(14px,min(4.1vw,3.6vh),26px)
+}
+#wish #stars.four button:is(:first-child,:last-child){margin-top:21.5%}
+#wish #stars.four svg{width:88%;height:auto}
+#wish #stars.four span{padding:.32em .48em;font-size:1em}
+@media(max-width:360px),(max-height:300px){
+  #wish #stars.four span{font-size:14px;padding-inline:.3em;white-space:normal;overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -1112,7 +1133,7 @@ $('secret').onclick=()=>{
  for(const name of current[4]){
   const b=button($('stars'),'',()=>{
     if(b.disabled)return;b.disabled=true;b.querySelector('use').setAttribute('href','#heart');n++;
-    const r=b.getBoundingClientRect();burst(r.x+r.width/2,r.y+r.width/2,true,22);chime([72+3*n,79+3*n]);
+    const r=b.querySelector('svg').getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,true,22);chime([72+3*n,79+3*n]);
     $('guide').textContent='收到了「'+name+'」！  '+n+' / 4';
     if(n===4)after(740,()=>{show('ticket');burst(W*.5,H*.45,true,70);chime([72,76,79,84,91])})
   });
@@ -1185,7 +1206,7 @@ async function share(v){
  shared=v;
  const photo=v[3]===-1;
  const suffix=v.voice?'~'+v.voice.ticket:'';
- const root=location.origin+location.pathname+'?v=quiet54'+'#s='+toCode(photo?v.slice(0,7):v);
+ const root=location.origin+location.pathname+'?v=arc54'+'#s='+toCode(photo?v.slice(0,7):v);
  url=root+(photo?'.'+v[7]:'')+suffix;
  let scanLink=root;
  if(photo){
